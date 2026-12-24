@@ -16,9 +16,11 @@ export interface Log {
   goal: number | null
   weight: number | null
   entries: Entry[]
+  /** The formula the goal was made with. Logs without it used 1.8 g per kg. */
+  rule: 2
 }
 
-export const empty: Log = { goal: null, weight: null, entries: [] }
+export const empty: Log = { goal: null, weight: null, entries: [], rule: 2 }
 
 /** Rounded, typical values. Labels and portions differ. */
 export const foods: Food[] = [
@@ -36,7 +38,11 @@ export const foods: Food[] = [
   { name: 'Peanuts', portion: '30 g', grams: 7 },
 ]
 
-export const goalFor = (kg: number) => Math.round((kg * 1.8) / 5) * 5
+/** Upper part of the usual 1.6 to 2.2 g range, because the aim is to lose fat and keep muscle. */
+export const GRAMS_PER_KG = 2
+
+const roundTo5 = (grams: number) => Math.round(grams / 5) * 5
+export const goalFor = (kg: number) => roundTo5(kg * GRAMS_PER_KG)
 
 export function dayKey(date = new Date()) {
   const two = (n: number) => String(n).padStart(2, '0')
@@ -77,9 +83,13 @@ export function parse(text: string | null): Log {
   try {
     const saved = JSON.parse(text ?? '') as Partial<Log> | null
     const entries = Array.isArray(saved?.entries) ? saved.entries : []
+    const weight = positive(saved?.weight) ? saved.weight : null
+    let goal = positive(saved?.goal) ? saved.goal : null
+    if (weight && saved?.rule !== 2 && goal === roundTo5(weight * 1.8)) goal = goalFor(weight)
     return {
-      goal: positive(saved?.goal) ? saved.goal : null,
-      weight: positive(saved?.weight) ? saved.weight : null,
+      goal,
+      weight,
+      rule: 2,
       entries: entries.filter((e) => typeof e?.id === 'string' && typeof e.day === 'string' && typeof e.name === 'string' && positive(e.grams)),
     }
   } catch {

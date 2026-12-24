@@ -3,9 +3,19 @@ import { add, dayKey, empty, goalFor, lastDays, onDay, parse, recentFoods, remov
 
 const eat = (day: string, name: string, grams: number, id = name + day) => ({ id, day, name, grams })
 
-test('sets the goal at 1.8 g per kg, rounded to 5 g', () => {
-  expect(goalFor(70)).toBe(125)
-  expect(goalFor(82.5)).toBe(150)
+test('sets the goal at 2 g per kg, rounded to 5 g', () => {
+  expect(goalFor(70)).toBe(140)
+  expect(goalFor(82.5)).toBe(165)
+})
+
+test('moves a goal from the old 1.8 g formula to the new one, once', () => {
+  const old = { goal: 125, weight: 70, entries: [] }
+  expect(parse(JSON.stringify(old)).goal).toBe(140)
+  expect(parse(JSON.stringify({ ...old, rule: 2 })).goal).toBe(125)
+})
+
+test('keeps a goal you typed in yourself', () => {
+  expect(parse(JSON.stringify({ goal: 150, weight: 70, entries: [] })).goal).toBe(150)
 })
 
 test('uses the local date, not the UTC date', () => {
@@ -35,6 +45,7 @@ test('offers your own foods again, newest first, once each, without the built-in
 
 test('reads back what it saved', () => {
   const log = { ...add(empty, eat('2026-01-05', 'Eggs', 12)), goal: 125, weight: 70 }
+  expect(log.rule).toBe(2)
   expect(parse(JSON.stringify(log))).toEqual(log)
 })
 

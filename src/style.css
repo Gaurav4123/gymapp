@@ -189,3 +189,5 @@ h1, h2 { line-height: 1.05; text-wrap: balance; }
 .goal .note { padding: 0; }
 
 .offline { color: var(--soft); font-size: .9375rem; text-align: center; padding-block: 1.25rem; }
+.formula { font-size: 1.125rem; }
+.formula b { font-weight: 750; }

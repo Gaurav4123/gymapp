@@ -35,6 +35,10 @@ test('leaves out what the gym does not have or the user does not want', () => {
   for (const id of ['barbell-bench-press', 'machine-pec-fly', 'reverse-pec-deck', 'machine-seated-cable-row', 'machine-chest-press']) expect(ids).not.toContain(id)
 })
 
+test('keeps to the five best lifts a day', () => {
+  for (const day of week) expect(day.exercises.filter((e) => !e.finisher), day.title).toHaveLength(5)
+})
+
 test('has a 3D exercise, set-up steps and cues for everything in the plan', () => {
   for (const { id } of week.flatMap((d) => d.exercises)) {
     expect(exercise(id)?.setup?.length, id).toBeGreaterThan(0)

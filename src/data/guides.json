@@ -1,26 +1,14 @@
 {
- "lat-pulldown": {
+ "pull-ups": {
   "setup": [
-   "Set the thigh pad so it holds your legs down.",
-   "Grip the bar a little wider than your shoulders, palms facing away.",
-   "Sit tall with your arms straight and chest up."
+   "Hang from the bar with your hands just wider than your shoulders.",
+   "Pull your shoulders down before you start.",
+   "Cannot do 5 yet? Use the assisted machine or a band."
   ],
   "cues": [
-   "Pull your elbows down towards your back pockets.",
-   "Bring the bar to your upper chest.",
-   "Let it rise slowly until your arms are straight."
-  ]
- },
- "barbell-bent-over-row": {
-  "setup": [
-   "Stand with feet hip width apart, hands just outside your legs.",
-   "Bend at the hips until your chest is well over the bar, knees soft.",
-   "Brace your stomach and keep your back flat."
-  ],
-  "cues": [
-   "Pull the bar to your lower ribs or belly.",
-   "Keep your chest at the same angle for the whole set.",
-   "Lower it under control until your arms are straight."
+   "Pull your elbows down towards your ribs.",
+   "Get your chin over the bar without kicking.",
+   "Lower for two to three seconds until your arms are straight."
   ]
  },
  "chest-supported-dumbbell-row": {
@@ -35,16 +23,16 @@
    "Lower until you feel a stretch across your upper back."
   ]
  },
- "straight-arm-lat-pulldown": {
+ "lat-pulldown": {
   "setup": [
-   "Set the cable high and stand a step back from it.",
-   "Hold the bar with arms almost straight.",
-   "Lean forward slightly with a flat back."
+   "Set the thigh pad so it holds your legs down.",
+   "Grip the bar a little wider than your shoulders, palms facing away.",
+   "Sit tall with your arms straight and chest up."
   ],
   "cues": [
-   "Sweep the bar down to your thighs in an arc.",
-   "Keep the same small bend in your elbows throughout.",
-   "Let the bar rise until you feel a stretch under your arms."
+   "Pull your elbows down towards your back pockets.",
+   "Bring the bar to your upper chest.",
+   "Let it rise slowly until your arms are straight."
   ]
  },
  "dumbbell-incline-curl": {
@@ -71,17 +59,6 @@
    "Go almost straight at the bottom. Do not drop into it."
   ]
  },
- "dumbbell-hammer-curl": {
-  "setup": [
-   "Hold a dumbbell in each hand, palms facing your body.",
-   "Stand tall with your elbows by your sides."
-  ],
-  "cues": [
-   "Curl up with your thumbs pointing at the ceiling.",
-   "Keep your upper arms still.",
-   "Lower slowly until your arms are straight."
-  ]
- },
  "kneeling-cable-crunch": {
   "setup": [
    "Set the cable high and kneel facing it.",
@@ -94,16 +71,16 @@
    "Come up slowly until you feel your abs stretch."
   ]
  },
- "cable-wood-chopper": {
+ "cable-pallof-press": {
   "setup": [
-   "Set the cable above head height and stand side on to it.",
-   "Hold the handle with both hands, arms nearly straight.",
-   "Stand with your feet wider than your shoulders."
+   "Set the cable at chest height and stand side on to it.",
+   "Hold the handle at your chest with both hands.",
+   "Step out until the cable pulls you sideways."
   ],
   "cues": [
-   "Pull down across your body to the opposite hip.",
-   "Turn your ribs and shoulders, not only your arms.",
-   "Return slowly. Finish one side, then do the other."
+   "Press straight out and hold for a second.",
+   "Do not let your body turn towards the cable.",
+   "Bring it back slowly, then do the other side."
   ]
  },
  "dumbbell-bench-press": {
@@ -140,18 +117,6 @@
    "Lower the dumbbells beside your lower chest.",
    "Keep your wrists straight above your elbows.",
    "Press up until your arms are straight."
-  ]
- },
- "parallel-bar-dips": {
-  "setup": [
-   "Hold yourself up on the bars with straight arms.",
-   "Push your shoulders down, away from your ears.",
-   "Lean slightly forward to work your chest more."
-  ],
-  "cues": [
-   "Lower until your upper arms are about level with the floor.",
-   "Go only as deep as your shoulders are comfortable.",
-   "Press up until your arms are straight. Use the assisted machine if you cannot reach 8."
   ]
  },
  "cable-rope-overhead-tricep-extension": {
@@ -238,18 +203,6 @@
    "Lower slowly. Do not swing your chest up."
   ]
  },
- "cable-rope-face-pulls": {
-  "setup": [
-   "Set the cable at about face height.",
-   "Hold the rope ends and step back until your arms are straight.",
-   "Stand firm with one foot slightly forward."
-  ],
-  "cues": [
-   "Pull the rope towards your face, elbows high.",
-   "Finish with your hands beside your ears.",
-   "Squeeze your shoulder blades, then return slowly."
-  ]
- },
  "reverse-grip-barbell-curl": {
   "setup": [
    "Stand tall with hands shoulder width apart, palms facing down.",
@@ -273,18 +226,6 @@
    "Keep your forearms on your legs."
   ]
  },
- "dumbbell-farmer-carry": {
-  "setup": [
-   "Pick up two heavy dumbbells with a flat back.",
-   "Stand tall, shoulders back and down.",
-   "Clear a straight path to walk."
-  ],
-  "cues": [
-   "Take short, steady steps.",
-   "Grip hard and keep your body level.",
-   "Set the weights down with a flat back before your grip fails."
-  ]
- },
  "hanging-leg-raise": {
   "setup": [
    "Hang from the bar with straight arms.",
@@ -297,16 +238,16 @@
    "Too hard? Bend your knees and work up to straight legs."
   ]
  },
- "cable-pallof-press": {
+ "dumbbell-suitcase-carry": {
   "setup": [
-   "Set the cable at chest height and stand side on to it.",
-   "Hold the handle at your chest with both hands.",
-   "Step out until the cable pulls you sideways."
+   "Pick up one heavy dumbbell with a flat back.",
+   "Stand tall with your shoulders level.",
+   "Clear a straight path to walk."
   ],
   "cues": [
-   "Press straight out and hold for a second.",
-   "Do not let your body turn towards the cable.",
-   "Bring it back slowly, then do the other side."
+   "Do not let the weight pull you to one side.",
+   "Take short, steady steps and keep breathing.",
+   "Walk the full time, then change hands."
   ]
  },
  "barbell-squat": {
@@ -334,16 +275,16 @@
    "Drive your hips forward to stand. Do not lean back."
   ]
  },
- "machine-leg-press": {
+ "dumbbell-bulgarian-split-squat": {
   "setup": [
-   "Sit with your lower back and hips flat on the pad.",
-   "Place your feet shoulder width apart in the middle of the platform.",
-   "Release the safety handles once your legs hold the weight."
+   "Stand about two foot lengths in front of a bench.",
+   "Rest the top of your back foot on it.",
+   "Hold a dumbbell in each hand. Start light."
   ],
   "cues": [
-   "Lower until your knees are bent to about 90 degrees.",
-   "Stop before your hips roll off the pad.",
-   "Press through your whole foot and do not lock your knees hard."
+   "Lower straight down until your front thigh is about level with the floor.",
+   "Keep your front knee in line with your toes.",
+   "Push up through your whole front foot. Finish one leg, then do the other."
   ]
  },
  "seated-leg-curl": {
@@ -358,18 +299,6 @@
    "Return slowly until your legs are nearly straight."
   ]
  },
- "machine-leg-extension": {
-  "setup": [
-   "Line your knees up with the pivot of the machine.",
-   "Set the pad just above your ankles.",
-   "Sit with your back flat against the pad."
-  ],
-  "cues": [
-   "Straighten your legs smoothly.",
-   "Squeeze your thighs for a second at the top.",
-   "Lower for two to three seconds."
-  ]
- },
  "standing-calf-raise-machine": {
   "setup": [
    "Put your shoulders under the pads.",
@@ -382,18 +311,6 @@
    "Hold the top for a second, no bouncing."
   ]
  },
- "decline-crunch": {
-  "setup": [
-   "Hook your feet under the pads and lie back.",
-   "Rest your hands lightly by your ears or on your chest.",
-   "Tuck your chin slightly."
-  ],
-  "cues": [
-   "Curl your ribs towards your hips.",
-   "Keep your lower back on the bench.",
-   "Hold a plate on your chest when 15 is easy."
-  ]
- },
  "elbow-side-plank": {
   "setup": [
    "Lie on your side with your elbow under your shoulder.",
@@ -404,6 +321,18 @@
    "Push the floor away and keep your hips high.",
    "Do not let your chest roll forward.",
    "Hold the full time on one side, then do the other."
+  ]
+ },
+ "cable-wood-chopper": {
+  "setup": [
+   "Set the cable above head height and stand side on to it.",
+   "Hold the handle with both hands, arms nearly straight.",
+   "Stand with your feet wider than your shoulders."
+  ],
+  "cues": [
+   "Pull down across your body to the opposite hip.",
+   "Turn your ribs and shoulders, not only your arms.",
+   "Return slowly. Finish one side, then do the other."
   ]
  }
 }

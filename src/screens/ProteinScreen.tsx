@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import { TabBar } from '../components/TabBar'
-import { add, dateOf, dayKey, type Entry, type Food, foods, goalFor, lastDays, type Log, onDay, recentFoods, remove, total } from '../protein/protein'
+import { add, dateOf, dayKey, type Entry, type Food, foods, goalFor, GRAMS_PER_KG, lastDays, type Log, onDay, recentFoods, remove, total } from '../protein/protein'
 import { useProteinLog } from '../protein/store'
 
 /** Bigger portions look like heavier plates. */
@@ -163,7 +163,7 @@ function Goal({ log, onSave, onCancel }: { log: Log; onSave: (goal: number, weig
       if (valid) onSave(value, sane ? kg : null)
     }}>
       <h1>{log.goal ? 'Change your goal' : 'Set your protein goal'}</h1>
-      <p>Protein helps you keep muscle while you get lean. A good daily amount is about 1.8 g for each kg you weigh.</p>
+      <p>To lose fat and keep muscle, eat about {GRAMS_PER_KG} g of protein a day for each kg you weigh. If you have a lot of weight to lose, enter your target weight instead.</p>
       <label>Your weight (kg)
         <input value={weight} inputMode="decimal" maxLength={5} autoComplete="off" placeholder="70" onChange={(e) => {
           setWeight(e.target.value)
@@ -171,8 +171,9 @@ function Goal({ log, onSave, onCancel }: { log: Log; onSave: (goal: number, weig
           if (next >= 35 && next <= 250) setGoal(String(goalFor(next)))
         }} />
       </label>
+      {sane && <p className="formula" aria-live="polite">{kg} kg × {GRAMS_PER_KG} g = <b>{goalFor(kg)} g a day</b></p>}
       <label>Daily goal (g of protein)
-        <input value={goal} inputMode="numeric" maxLength={3} autoComplete="off" placeholder="125" onChange={(e) => setGoal(e.target.value)} />
+        <input value={goal} inputMode="numeric" maxLength={3} autoComplete="off" placeholder="140" onChange={(e) => setGoal(e.target.value)} />
       </label>
       <button className="go" disabled={!valid}>Save goal</button>
       {onCancel && <button type="button" className="cancel" onClick={onCancel}>Cancel</button>}
