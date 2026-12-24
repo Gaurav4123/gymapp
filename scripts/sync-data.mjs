@@ -14,7 +14,7 @@ const root = resolve(import.meta.dirname, '..')
 const to = join(root, 'public/data')
 
 const plan = JSON.parse(readFileSync(join(root, 'src/data/plan.json'), 'utf8'))
-const ids = [...new Set(plan.flatMap((day) => day.exercises.map((e) => e.id)))]
+const ids = [...new Set(plan.flatMap((day) => day.weeks.flatMap((w) => w.exercises.map((e) => e.id))))]
 const catalog = JSON.parse(readFileSync(join(from, 'catalog.json'), 'utf8'))
 const picked = ids.map((id) => {
   const found = catalog.find((e) => e.id === id)

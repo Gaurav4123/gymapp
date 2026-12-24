@@ -23,7 +23,7 @@ export interface Session {
 
 export const empty: LiftLog = { sets: [] }
 
-const bodyWeight = new Set(['pull-ups', 'hanging-leg-raise', 'bicycle-crunches', 'elbow-side-plank'])
+const bodyWeight = new Set(['pull-ups', 'chin-ups', 'parallel-bar-dips', 'hanging-leg-raise', 'bicycle-crunches', 'reverse-crunch', 'elbow-side-plank', 'dumbbell-russian-twist'])
 /** Without extra weight these still count. */
 export const needsWeight = (exercise: string) => !bodyWeight.has(exercise)
 

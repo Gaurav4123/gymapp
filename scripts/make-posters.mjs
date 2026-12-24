@@ -10,12 +10,13 @@ import { createServer } from 'vite'
 const root = resolve(import.meta.dirname, '..')
 const file = (id) => join(root, `public/posters/${id}.webp`)
 const plan = JSON.parse(readFileSync(join(root, 'src/data/plan.json'), 'utf8'))
-const jobs = plan.flatMap((d) => d.exercises.map((e) => [d.day, e.id])).filter(([, id]) => !existsSync(file(id)))
+const all = plan.flatMap((d) => d.weeks.flatMap((w) => w.exercises.map((e) => [e.id, d.day])))
+const jobs = [...new Map(all)].filter(([id]) => !existsSync(file(id)))
 const server = await (await createServer({ root, server: { port: 5199 } })).listen()
 const browser = await webkit.launch()
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })
 const temp = mkdtempSync(join(tmpdir(), 'posters-'))
-for (const [day, id] of jobs) {
+for (const [id, day] of jobs) {
   await page.goto(`${server.resolvedUrls.local[0]}#/day/${day}/${id}`)
   await page.waitForSelector('.round:not([disabled])')
   const url = await page.evaluate(async () => {

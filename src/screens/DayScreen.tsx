@@ -1,10 +1,12 @@
 import { Backup } from '../components/Backup'
 import { Offline } from '../components/Offline'
 import { TabBar } from '../components/TabBar'
-import { amount, dayNames, exercise, nextWorkout, type Target, workout } from '../data'
+import { amount, dayNames, exercise, type Day, nextWorkout, type Target, week } from '../data'
 import { setsOn } from '../lifts/lifts'
 import { liftStore } from '../lifts/store'
-import { dayKey } from '../protein/protein'
+import { weekDates } from '../calendar/calendar'
+import { swapFocus } from '../focus'
+import { dateOf, dayKey } from '../protein/protein'
 
 function finish(all: Target[]) {
   const cardio = all.some((e) => e.finisher && e.unit === 'min')
@@ -13,20 +15,21 @@ function finish(all: Target[]) {
 
 function summary(all: Target[]) {
   const lifts = all.filter((e) => !e.finisher)
+  if (!lifts.length) return `${all.length} exercises for your waist`
   return `${lifts.length} lifts, ${lifts.reduce((n, e) => n + e.sets, 0)} sets, then ${finish(all)}`
 }
 
-export function DayScreen({ day, now }: { day: number; now: number }) {
-  const plan = workout(day)
+export function DayScreen({ day, now, plan }: { day: number; now: number; plan?: Day }) {
   const log = liftStore.useValue()
   const next = nextWorkout(day)
-  const when = day === now ? 'Today' : dayNames[day - 1]
+  const dates = weekDates(dayKey())
+  const when = `${day === now ? 'Today, ' : ''}${dateOf(dates[day - 1]).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}`
 
   return (
     <div className="day tabbed" data-plate={plan?.plate ?? 'steel'}>
       <nav className="week" aria-label="Days of the week">
         {dayNames.map((name, i) => {
-          const that = workout(i + 1)
+          const that = week.find((d) => d.day === i + 1)
           return (
             <a
               key={name}
@@ -37,7 +40,7 @@ export function DayScreen({ day, now }: { day: number; now: number }) {
               aria-label={`${name}, ${that?.title ?? 'Rest'}${i + 1 === now ? ', today' : ''}`}
             >
               <span>{name.slice(0, 3)}</span>
-              <i />
+              <i>{Number(dates[i].slice(8))}</i>
             </a>
           )
         })}
@@ -51,6 +54,13 @@ export function DayScreen({ day, now }: { day: number; now: number }) {
             ? summary(plan.exercises)
             : 'Recover, or catch up on a workout you missed.'}
         </p>
+        {plan && plan.weeks.length > 1 && (
+          <div className="focus" role="group" aria-label="Focus of this week">
+            {plan.weeks.map((w, i) => (
+              <button key={w.focus} aria-pressed={plan.turn === i} onClick={() => plan.turn !== i && swapFocus()}>{w.focus} week</button>
+            ))}
+          </div>
+        )}
       </header>
 
       {plan ? (
@@ -59,7 +69,7 @@ export function DayScreen({ day, now }: { day: number; now: number }) {
             {plan.exercises.map((target, i) => {
               const e = exercise(target.id)!
               const done = setsOn(log, e.id, dayKey()).length
-              const starts = target.finisher && !plan.exercises[i - 1]?.finisher
+              const starts = i > 0 && target.finisher && !plan.exercises[i - 1]?.finisher
               return (
                 <li key={e.id} className={starts ? 'finisher' : undefined}>
                   {starts && <p>Finish with {finish(plan.exercises)}</p>}

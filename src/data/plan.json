@@ -3,64 +3,148 @@
   "day": 1,
   "title": "Back + Biceps",
   "plate": "blue",
-  "exercises": [
+  "weeks": [
    {
-    "id": "pull-ups",
-    "sets": 3,
-    "min": 5,
-    "max": 10,
-    "rest": 150,
-    "unit": "reps"
+    "focus": "Back",
+    "exercises": [
+     {
+      "id": "pull-ups",
+      "sets": 4,
+      "min": 5,
+      "max": 10,
+      "rest": 150,
+      "unit": "reps"
+     },
+     {
+      "id": "chest-supported-dumbbell-row",
+      "sets": 4,
+      "min": 8,
+      "max": 12,
+      "rest": 90,
+      "unit": "reps"
+     },
+     {
+      "id": "lat-pulldown",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 120,
+      "unit": "reps"
+     },
+     {
+      "id": "straight-arm-lat-pulldown",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-incline-curl",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 75,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-hammer-curl",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "kneeling-cable-crunch",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps",
+      "finisher": true
+     },
+     {
+      "id": "cable-pallof-press",
+      "sets": 3,
+      "min": 10,
+      "max": 12,
+      "rest": 45,
+      "unit": "reps",
+      "finisher": true
+     }
+    ]
    },
    {
-    "id": "chest-supported-dumbbell-row",
-    "sets": 4,
-    "min": 8,
-    "max": 12,
-    "rest": 90,
-    "unit": "reps"
-   },
-   {
-    "id": "lat-pulldown",
-    "sets": 3,
-    "min": 8,
-    "max": 12,
-    "rest": 120,
-    "unit": "reps"
-   },
-   {
-    "id": "dumbbell-incline-curl",
-    "sets": 3,
-    "min": 8,
-    "max": 12,
-    "rest": 75,
-    "unit": "reps"
-   },
-   {
-    "id": "ez-bar-preacher-curl",
-    "sets": 3,
-    "min": 8,
-    "max": 12,
-    "rest": 75,
-    "unit": "reps"
-   },
-   {
-    "id": "kneeling-cable-crunch",
-    "sets": 3,
-    "min": 10,
-    "max": 15,
-    "rest": 60,
-    "unit": "reps",
-    "finisher": true
-   },
-   {
-    "id": "cable-pallof-press",
-    "sets": 3,
-    "min": 10,
-    "max": 12,
-    "rest": 45,
-    "unit": "reps",
-    "finisher": true
+    "focus": "Biceps",
+    "exercises": [
+     {
+      "id": "chin-ups",
+      "sets": 3,
+      "min": 5,
+      "max": 10,
+      "rest": 150,
+      "unit": "reps"
+     },
+     {
+      "id": "chest-supported-dumbbell-row",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 90,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-incline-curl",
+      "sets": 4,
+      "min": 8,
+      "max": 12,
+      "rest": 75,
+      "unit": "reps"
+     },
+     {
+      "id": "ez-bar-preacher-curl",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 75,
+      "unit": "reps"
+     },
+     {
+      "id": "bayesian-curl",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-hammer-curl",
+      "sets": 3,
+      "min": 10,
+      "max": 12,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "kneeling-cable-crunch",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps",
+      "finisher": true
+     },
+     {
+      "id": "cable-pallof-press",
+      "sets": 3,
+      "min": 10,
+      "max": 12,
+      "rest": 45,
+      "unit": "reps",
+      "finisher": true
+     }
+    ]
    }
   ]
  },
@@ -68,64 +152,148 @@
   "day": 2,
   "title": "Chest + Triceps",
   "plate": "red",
-  "exercises": [
+  "weeks": [
    {
-    "id": "dumbbell-bench-press",
-    "sets": 4,
-    "min": 6,
-    "max": 10,
-    "rest": 120,
-    "unit": "reps"
+    "focus": "Chest",
+    "exercises": [
+     {
+      "id": "dumbbell-bench-press",
+      "sets": 4,
+      "min": 6,
+      "max": 10,
+      "rest": 120,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-incline-bench-press",
+      "sets": 4,
+      "min": 8,
+      "max": 12,
+      "rest": 120,
+      "unit": "reps"
+     },
+     {
+      "id": "cable-high-to-low-fly",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "parallel-bar-dips",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 90,
+      "unit": "reps"
+     },
+     {
+      "id": "cable-rope-overhead-tricep-extension",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "rest": 75,
+      "unit": "reps"
+     },
+     {
+      "id": "cable-rope-pushdown",
+      "sets": 2,
+      "min": 10,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "bicycle-crunches",
+      "sets": 3,
+      "min": 15,
+      "max": 20,
+      "rest": 45,
+      "unit": "reps",
+      "finisher": true
+     },
+     {
+      "id": "incline-treadmill-walk",
+      "sets": 1,
+      "min": 15,
+      "max": 20,
+      "rest": 0,
+      "unit": "min",
+      "finisher": true
+     }
+    ]
    },
    {
-    "id": "dumbbell-incline-bench-press",
-    "sets": 3,
-    "min": 8,
-    "max": 12,
-    "rest": 120,
-    "unit": "reps"
-   },
-   {
-    "id": "dumbbell-decline-bench-press",
-    "sets": 3,
-    "min": 8,
-    "max": 12,
-    "rest": 90,
-    "unit": "reps"
-   },
-   {
-    "id": "cable-rope-overhead-tricep-extension",
-    "sets": 3,
-    "min": 10,
-    "max": 15,
-    "rest": 75,
-    "unit": "reps"
-   },
-   {
-    "id": "cable-rope-pushdown",
-    "sets": 3,
-    "min": 10,
-    "max": 15,
-    "rest": 60,
-    "unit": "reps"
-   },
-   {
-    "id": "bicycle-crunches",
-    "sets": 3,
-    "min": 15,
-    "max": 20,
-    "rest": 45,
-    "unit": "reps",
-    "finisher": true
-   },
-   {
-    "id": "incline-treadmill-walk",
-    "sets": 1,
-    "min": 15,
-    "max": 20,
-    "rest": 0,
-    "unit": "min",
-    "finisher": true
+    "focus": "Triceps",
+    "exercises": [
+     {
+      "id": "dumbbell-incline-bench-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 120,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 120,
+      "unit": "reps"
+     },
+     {
+      "id": "cable-rope-overhead-tricep-extension",
+      "sets": 4,
+      "min": 10,
+      "max": 15,
+      "rest": 75,
+      "unit": "reps"
+     },
+     {
+      "id": "ez-bar-skullcrusher",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 75,
+      "unit": "reps"
+     },
+     {
+      "id": "cable-rope-pushdown",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "cable-single-arm-rope-pushdown",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "rest": 45,
+      "unit": "reps"
+     },
+     {
+      "id": "bicycle-crunches",
+      "sets": 3,
+      "min": 15,
+      "max": 20,
+      "rest": 45,
+      "unit": "reps",
+      "finisher": true
+     },
+     {
+      "id": "incline-treadmill-walk",
+      "sets": 1,
+      "min": 15,
+      "max": 20,
+      "rest": 0,
+      "unit": "min",
+      "finisher": true
+     }
+    ]
    }
   ]
  },
@@ -133,64 +301,148 @@
   "day": 3,
   "title": "Shoulders + Forearms",
   "plate": "green",
-  "exercises": [
+  "weeks": [
    {
-    "id": "dumbbell-seated-overhead-press",
-    "sets": 4,
-    "min": 6,
-    "max": 10,
-    "rest": 120,
-    "unit": "reps"
+    "focus": "Shoulders",
+    "exercises": [
+     {
+      "id": "dumbbell-seated-overhead-press",
+      "sets": 4,
+      "min": 6,
+      "max": 10,
+      "rest": 120,
+      "unit": "reps"
+     },
+     {
+      "id": "cable-low-single-arm-lateral-raise",
+      "sets": 4,
+      "min": 12,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "cable-rope-face-pulls",
+      "sets": 3,
+      "min": 12,
+      "max": 20,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "reverse-grip-barbell-curl",
+      "sets": 3,
+      "min": 10,
+      "max": 12,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "barbell-wrist-curl",
+      "sets": 2,
+      "min": 12,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "sets": 3,
+      "min": 8,
+      "max": 15,
+      "rest": 75,
+      "unit": "reps",
+      "finisher": true
+     },
+     {
+      "id": "dumbbell-suitcase-carry",
+      "sets": 3,
+      "min": 30,
+      "max": 45,
+      "rest": 60,
+      "unit": "sec",
+      "finisher": true
+     }
+    ]
    },
    {
-    "id": "cable-low-single-arm-lateral-raise",
-    "sets": 4,
-    "min": 12,
-    "max": 15,
-    "rest": 60,
-    "unit": "reps"
-   },
-   {
-    "id": "dumbbell-rear-delt-fly",
-    "sets": 3,
-    "min": 12,
-    "max": 15,
-    "rest": 60,
-    "unit": "reps"
-   },
-   {
-    "id": "reverse-grip-barbell-curl",
-    "sets": 3,
-    "min": 10,
-    "max": 12,
-    "rest": 60,
-    "unit": "reps"
-   },
-   {
-    "id": "barbell-wrist-curl",
-    "sets": 3,
-    "min": 12,
-    "max": 15,
-    "rest": 60,
-    "unit": "reps"
-   },
-   {
-    "id": "hanging-leg-raise",
-    "sets": 3,
-    "min": 8,
-    "max": 15,
-    "rest": 75,
-    "unit": "reps",
-    "finisher": true
-   },
-   {
-    "id": "dumbbell-suitcase-carry",
-    "sets": 3,
-    "min": 30,
-    "max": 45,
-    "rest": 60,
-    "unit": "sec",
-    "finisher": true
+    "focus": "Forearms",
+    "exercises": [
+     {
+      "id": "dumbbell-seated-overhead-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 120,
+      "unit": "reps"
+     },
+     {
+      "id": "cable-low-single-arm-lateral-raise",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "reverse-grip-barbell-curl",
+      "sets": 4,
+      "min": 8,
+      "max": 12,
+      "rest": 75,
+      "unit": "reps"
+     },
+     {
+      "id": "barbell-wrist-curl",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-wrist-extension",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-farmer-carry",
+      "sets": 3,
+      "min": 30,
+      "max": 45,
+      "rest": 90,
+      "unit": "sec"
+     },
+     {
+      "id": "reverse-crunch",
+      "sets": 3,
+      "min": 12,
+      "max": 20,
+      "rest": 45,
+      "unit": "reps",
+      "finisher": true
+     },
+     {
+      "id": "elbow-side-plank",
+      "sets": 3,
+      "min": 20,
+      "max": 40,
+      "rest": 45,
+      "unit": "sec",
+      "finisher": true
+     }
+    ]
    }
   ]
  },
@@ -198,64 +450,115 @@
   "day": 5,
   "title": "Legs",
   "plate": "yellow",
-  "exercises": [
+  "weeks": [
    {
-    "id": "barbell-squat",
-    "sets": 4,
-    "min": 6,
-    "max": 10,
-    "rest": 180,
-    "unit": "reps"
-   },
+    "exercises": [
+     {
+      "id": "barbell-squat",
+      "sets": 4,
+      "min": 6,
+      "max": 10,
+      "rest": 180,
+      "unit": "reps"
+     },
+     {
+      "id": "barbell-romanian-deadlift",
+      "sets": 3,
+      "min": 8,
+      "max": 10,
+      "rest": 150,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-bulgarian-split-squat",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "rest": 90,
+      "unit": "reps"
+     },
+     {
+      "id": "seated-leg-curl",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "rest": 75,
+      "unit": "reps"
+     },
+     {
+      "id": "standing-calf-raise-machine",
+      "sets": 4,
+      "min": 10,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "reverse-crunch",
+      "sets": 3,
+      "min": 12,
+      "max": 20,
+      "rest": 45,
+      "unit": "reps",
+      "finisher": true
+     },
+     {
+      "id": "cable-wood-chopper",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "rest": 45,
+      "unit": "reps",
+      "finisher": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "day": 6,
+  "title": "Obliques + Cardio",
+  "plate": "ink",
+  "weeks": [
    {
-    "id": "barbell-romanian-deadlift",
-    "sets": 3,
-    "min": 8,
-    "max": 10,
-    "rest": 150,
-    "unit": "reps"
-   },
-   {
-    "id": "dumbbell-bulgarian-split-squat",
-    "sets": 3,
-    "min": 8,
-    "max": 12,
-    "rest": 90,
-    "unit": "reps"
-   },
-   {
-    "id": "seated-leg-curl",
-    "sets": 3,
-    "min": 10,
-    "max": 15,
-    "rest": 75,
-    "unit": "reps"
-   },
-   {
-    "id": "standing-calf-raise-machine",
-    "sets": 4,
-    "min": 10,
-    "max": 15,
-    "rest": 60,
-    "unit": "reps"
-   },
-   {
-    "id": "elbow-side-plank",
-    "sets": 3,
-    "min": 20,
-    "max": 40,
-    "rest": 45,
-    "unit": "sec",
-    "finisher": true
-   },
-   {
-    "id": "cable-wood-chopper",
-    "sets": 3,
-    "min": 12,
-    "max": 15,
-    "rest": 45,
-    "unit": "reps",
-    "finisher": true
+    "exercises": [
+     {
+      "id": "elbow-side-plank",
+      "sets": 3,
+      "min": 20,
+      "max": 40,
+      "rest": 45,
+      "unit": "sec",
+      "finisher": true
+     },
+     {
+      "id": "cable-standing-low-to-high-wood-chopper",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "rest": 45,
+      "unit": "reps",
+      "finisher": true
+     },
+     {
+      "id": "dumbbell-russian-twist",
+      "sets": 3,
+      "min": 16,
+      "max": 20,
+      "rest": 45,
+      "unit": "reps",
+      "finisher": true
+     },
+     {
+      "id": "incline-treadmill-walk",
+      "sets": 1,
+      "min": 20,
+      "max": 30,
+      "rest": 0,
+      "unit": "min",
+      "finisher": true
+     }
+    ]
    }
   ]
  }

@@ -147,6 +147,51 @@
   "fps": 30
  },
  {
+  "id": "straight-arm-lat-pulldown",
+  "name": "Straight-Arm Lat Pulldown",
+  "muscles": [
+   {
+    "name": "Lats",
+    "share": 1
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   },
+   {
+    "name": "Chest",
+    "share": 0.3
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.3
+   },
+   {
+    "name": "Core",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "bent",
+    "label": "Elbows bend, it becomes a pushdown",
+    "region": "elbows"
+   },
+   {
+    "id": "slouch",
+    "label": "Upper back slouches",
+    "region": "back"
+   },
+   {
+    "id": "swing",
+    "label": "Body swings to help",
+    "region": "back"
+   }
+  ],
+  "frames": 96,
+  "fps": 30
+ },
+ {
   "id": "dumbbell-incline-curl",
   "name": "Dumbbell Incline Curl",
   "muscles": [
@@ -180,33 +225,33 @@
   "fps": 30
  },
  {
-  "id": "ez-bar-preacher-curl",
-  "name": "EZ Bar Preacher Curl",
+  "id": "dumbbell-hammer-curl",
+  "name": "Dumbbell Hammer Curl",
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 0.9
    },
    {
     "name": "Forearms",
-    "share": 0.5
+    "share": 0.8
    }
   ],
   "mistakes": [
    {
-    "id": "half",
-    "label": "Only half of the way",
+    "id": "swing",
+    "label": "Body swings to help",
+    "region": "back"
+   },
+   {
+    "id": "drift",
+    "label": "Elbows drift forward",
     "region": "elbows"
    },
    {
     "id": "wrists",
     "label": "Wrists bend back",
     "region": "wrists"
-   },
-   {
-    "id": "tempo",
-    "label": "Rushing the reps",
-    "region": "torso"
    }
   ],
   "frames": 96,
@@ -275,6 +320,117 @@
    }
   ],
   "frames": 108,
+  "fps": 30
+ },
+ {
+  "id": "chin-ups",
+  "name": "Chin Ups",
+  "muscles": [
+   {
+    "name": "Lats",
+    "share": 1
+   },
+   {
+    "name": "Biceps",
+    "share": 0.9
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.7
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   },
+   {
+    "name": "Chest",
+    "share": 0.2
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "label": "Chin stays below the bar",
+    "region": "elbows"
+   },
+   {
+    "id": "kick",
+    "label": "Legs kick to help",
+    "region": "hips"
+   },
+   {
+    "id": "neck",
+    "label": "Chin reaches for the bar",
+    "region": "neck"
+   }
+  ],
+  "frames": 102,
+  "fps": 30
+ },
+ {
+  "id": "ez-bar-preacher-curl",
+  "name": "EZ Bar Preacher Curl",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "label": "Only half of the way",
+    "region": "elbows"
+   },
+   {
+    "id": "wrists",
+    "label": "Wrists bend back",
+    "region": "wrists"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 96,
+  "fps": 30
+ },
+ {
+  "id": "bayesian-curl",
+  "name": "Bayesian Curl",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "swing",
+    "label": "Body swings to help",
+    "region": "back"
+   },
+   {
+    "id": "drift",
+    "label": "Elbows drift forward",
+    "region": "elbows"
+   },
+   {
+    "id": "wrists",
+    "label": "Wrists bend back",
+    "region": "wrists"
+   }
+  ],
+  "frames": 96,
   "fps": 30
  },
  {
@@ -347,16 +503,12 @@
   "fps": 30
  },
  {
-  "id": "dumbbell-decline-bench-press",
-  "name": "Dumbbell Decline Bench Press",
+  "id": "cable-high-to-low-fly",
+  "name": "Cable High-to-Low Fly",
   "muscles": [
    {
     "name": "Chest",
     "share": 1
-   },
-   {
-    "name": "Triceps",
-    "share": 0.6
    },
    {
     "name": "Front Delts",
@@ -365,17 +517,59 @@
   ],
   "mistakes": [
    {
-    "id": "flare",
-    "label": "Elbows flare out",
+    "id": "bent",
+    "label": "Elbows bend into a press",
     "region": "elbows"
    },
    {
-    "id": "half",
-    "label": "Only half of the way down",
-    "region": "chest"
+    "id": "slouch",
+    "label": "Upper back slouches",
+    "region": "back"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 102,
+  "fps": 30
+ },
+ {
+  "id": "parallel-bar-dips",
+  "name": "Parallel Bar Dips",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1
+   },
+   {
+    "name": "Triceps",
+    "share": 0.9
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "label": "Only half of the way down",
+    "region": "elbows"
+   },
+   {
+    "id": "shrug",
+    "label": "Shoulders creep up to the ears",
+    "region": "shoulders"
+   },
+   {
+    "id": "flare",
+    "label": "Elbows flare out",
+    "region": "elbows"
+   }
+  ],
+  "frames": 96,
   "fps": 30
  },
  {
@@ -514,6 +708,68 @@
   "fps": 30
  },
  {
+  "id": "ez-bar-skullcrusher",
+  "name": "EZ Bar Skullcrusher",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "wide",
+    "label": "Elbows spread apart",
+    "region": "elbows"
+   },
+   {
+    "id": "half",
+    "label": "Only half of the way",
+    "region": "elbows"
+   },
+   {
+    "id": "hips",
+    "label": "Hips come off the bench",
+    "region": "hips"
+   }
+  ],
+  "frames": 102,
+  "fps": 30
+ },
+ {
+  "id": "cable-single-arm-rope-pushdown",
+  "name": "Cable Single Arm Rope Pushdown",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1
+   },
+   {
+    "name": "Forearms",
+    "share": 0.25
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "drift",
+    "label": "Elbows drift forward",
+    "region": "elbows"
+   },
+   {
+    "id": "lean",
+    "label": "Leaning on the weight",
+    "region": "torso"
+   },
+   {
+    "id": "half",
+    "label": "Arms do not straighten",
+    "region": "elbows"
+   }
+  ],
+  "frames": 90,
+  "fps": 30
+ },
+ {
   "id": "dumbbell-seated-overhead-press",
   "name": "Dumbbell Seated Overhead Press",
   "muscles": [
@@ -621,6 +877,47 @@
    {
     "id": "swing",
     "label": "Chest swings up",
+    "region": "back"
+   },
+   {
+    "id": "shrug",
+    "label": "Shoulders creep up to the ears",
+    "region": "shoulders"
+   }
+  ],
+  "frames": 96,
+  "fps": 30
+ },
+ {
+  "id": "cable-rope-face-pulls",
+  "name": "Cable Rope Face Pulls",
+  "muscles": [
+   {
+    "name": "Rear Delts",
+    "share": 1
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.8
+   },
+   {
+    "name": "Traps",
+    "share": 0.7
+   },
+   {
+    "name": "Biceps",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "low",
+    "label": "Elbows drop",
+    "region": "elbows"
+   },
+   {
+    "id": "swing",
+    "label": "Leaning back to pull",
     "region": "back"
    },
    {
@@ -765,6 +1062,154 @@
    }
   ],
   "frames": 84,
+  "fps": 30
+ },
+ {
+  "id": "dumbbell-wrist-extension",
+  "name": "Dumbbell Wrist Extension",
+  "muscles": [
+   {
+    "name": "Forearms",
+    "share": 1
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "label": "Only half of the way",
+    "region": "wrists"
+   },
+   {
+    "id": "lift",
+    "label": "Forearms lift off the legs",
+    "region": "elbows"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 78,
+  "fps": 30
+ },
+ {
+  "id": "dumbbell-farmer-carry",
+  "name": "Dumbbell Farmer Carry",
+  "muscles": [
+   {
+    "name": "Forearms",
+    "share": 1
+   },
+   {
+    "name": "Traps",
+    "share": 0.8
+   },
+   {
+    "name": "Core",
+    "share": 0.7
+   },
+   {
+    "name": "Glutes",
+    "share": 0.4
+   },
+   {
+    "name": "Quads",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "side",
+    "label": "Body tips to one side",
+    "region": "torso"
+   },
+   {
+    "id": "slouch",
+    "label": "Upper back slouches",
+    "region": "back"
+   },
+   {
+    "id": "shrug",
+    "label": "Shoulders creep up to the ears",
+    "region": "shoulders"
+   }
+  ],
+  "frames": 84,
+  "fps": 30
+ },
+ {
+  "id": "reverse-crunch",
+  "name": "Reverse Crunch",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "arch",
+    "label": "Lower back lifts off the floor",
+    "region": "back"
+   },
+   {
+    "id": "neck",
+    "label": "Chin is pulled to the chest",
+    "region": "neck"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 90,
+  "fps": 30
+ },
+ {
+  "id": "elbow-side-plank",
+  "name": "Elbow Side Plank",
+  "muscles": [
+   {
+    "name": "Obliques",
+    "share": 1
+   },
+   {
+    "name": "Core",
+    "share": 0.9
+   },
+   {
+    "name": "Glutes",
+    "share": 0.4
+   },
+   {
+    "name": "Abductors",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "sag",
+    "label": "Hips drop",
+    "region": "hips"
+   },
+   {
+    "id": "roll",
+    "label": "Chest rolls forward",
+    "region": "torso"
+   },
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
   "fps": 30
  },
  {
@@ -973,47 +1418,6 @@
   "fps": 30
  },
  {
-  "id": "elbow-side-plank",
-  "name": "Elbow Side Plank",
-  "muscles": [
-   {
-    "name": "Obliques",
-    "share": 1
-   },
-   {
-    "name": "Core",
-    "share": 0.9
-   },
-   {
-    "name": "Glutes",
-    "share": 0.4
-   },
-   {
-    "name": "Abductors",
-    "share": 0.5
-   }
-  ],
-  "mistakes": [
-   {
-    "id": "sag",
-    "label": "Hips drop",
-    "region": "hips"
-   },
-   {
-    "id": "roll",
-    "label": "Chest rolls forward",
-    "region": "torso"
-   },
-   {
-    "id": "neck",
-    "label": "Head drops forward",
-    "region": "neck"
-   }
-  ],
-  "frames": 120,
-  "fps": 30
- },
- {
   "id": "cable-wood-chopper",
   "name": "Cable Wood Chopper",
   "muscles": [
@@ -1052,6 +1456,84 @@
    }
   ],
   "frames": 96,
+  "fps": 30
+ },
+ {
+  "id": "cable-standing-low-to-high-wood-chopper",
+  "name": "Cable Standing Low To High Wood Chopper",
+  "muscles": [
+   {
+    "name": "Obliques",
+    "share": 1
+   },
+   {
+    "name": "Core",
+    "share": 0.9
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.4
+   },
+   {
+    "name": "Lats",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "arms",
+    "label": "Only the arms move",
+    "region": "torso"
+   },
+   {
+    "id": "slouch",
+    "label": "Upper back slouches",
+    "region": "back"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 96,
+  "fps": 30
+ },
+ {
+  "id": "dumbbell-russian-twist",
+  "name": "Dumbbell Russian Twist",
+  "muscles": [
+   {
+    "name": "Obliques",
+    "share": 1
+   },
+   {
+    "name": "Core",
+    "share": 0.9
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "arms",
+    "label": "Only the arms move",
+    "region": "torso"
+   },
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 90,
   "fps": 30
  }
 ]

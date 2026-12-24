@@ -6,7 +6,7 @@ import { dateOf, dayKey } from '../protein/protein'
 
 const number = (text: string) => Number(text.trim().replace(',', '.'))
 const names: Record<string, [label: string, step: number]> = { reps: ['Reps', 1], sec: ['Seconds', 5], min: ['Minutes', 1] }
-const perDumbbell = (id: string) => id.includes('dumbbell') && id !== 'dumbbell-suitcase-carry'
+const perDumbbell = (id: string) => id.includes('dumbbell') && !['dumbbell-suitcase-carry', 'dumbbell-russian-twist'].includes(id)
 
 export function SetLog({ target }: { target: Target }) {
   const { id, unit } = target
