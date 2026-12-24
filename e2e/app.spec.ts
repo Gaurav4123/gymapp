@@ -26,7 +26,7 @@ test('every tap shows its page without a refresh', async ({ page }) => {
   await page.locator('.week a').nth(0).tap()
   await page.locator('.lifts a').first().tap()
   await modelReady(page)
-  await page.locator('.go').tap()
+  await page.locator('.dock .go').tap()
   await expect(page.getByLabel('Exercise 2 of')).toBeVisible()
   await modelReady(page)
   await page.goBack()
@@ -41,7 +41,7 @@ test('every tap shows its page without a refresh', async ({ page }) => {
 for (const day of plan) {
   test(`${day.title}: every exercise and mistake plays`, async ({ page }) => {
     await page.goto(`${site.url}#/day/${day.day}`)
-    await page.locator('.go').tap()
+    await page.locator('.dock .go').tap()
     for (const [i, { id }] of day.exercises.entries()) {
       const { name, mistakes } = catalog.find((e) => e.id === id)!
       await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()
@@ -51,7 +51,7 @@ for (const day of plan) {
         await expect(page.locator('.verdict')).toHaveText(label)
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} fits`).toBe(true)
-      if (i < day.exercises.length - 1) await page.locator('.go').tap()
+      if (i < day.exercises.length - 1) await page.locator('.dock .go').tap()
     }
   })
 }
@@ -73,4 +73,66 @@ test('works with no internet after the first visit', async ({ page }) => {
   await page.getByLabel('Add Eggs').tap()
   await page.reload()
   await expect(page.locator('.count b')).toHaveText('12')
+})
+
+test('logs sets for an exercise and keeps them with their date', async ({ page }) => {
+  await page.goto(`${site.url}#/day/1/dumbbell-incline-curl`)
+  const save = page.getByRole('button', { name: 'Save set 1' })
+  await expect(save).toBeDisabled()
+  await expect(save).toBeInViewport({ ratio: 1 })
+  await page.getByLabel('Weight per dumbbell').fill('12,5')
+  await page.getByLabel('Reps', { exact: true }).fill('10')
+  await save.tap()
+  await expect(page.getByRole('timer')).toContainText('1:1')
+  await expect(page.getByRole('timer')).toBeInViewport()
+  await page.getByRole('button', { name: 'More weight' }).tap()
+  await page.getByRole('button', { name: 'Fewer reps' }).tap()
+  await page.getByRole('button', { name: 'Save set 2' }).tap()
+  await expect(page.getByRole('heading', { name: 'Today, 2 sets, 19 reps' })).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.sessions').getByText('12.5 kg × 10 and 15 kg × 9')).toBeVisible()
+  await expect(page.getByLabel('Weight per dumbbell')).toHaveValue('15')
+  await page.getByRole('button', { name: 'Remove set 2' }).tap()
+  await expect(page.getByRole('heading', { name: 'Today, 1 set, 10 reps' })).toBeVisible()
+  await page.getByRole('button', { name: 'Undo' }).tap()
+  await expect(page.getByRole('heading', { name: 'Today, 2 sets, 19 reps' })).toBeVisible()
+  await page.locator('.bar a').tap()
+  await expect(page.locator('.lifts li').nth(3)).toContainText('2 of 3 sets done')
+})
+
+test('shows earlier sessions and starts from the last weight', async ({ page }) => {
+  await page.goto(site.url)
+  await page.evaluate(() => localStorage.setItem('gymapp:lifts:v1', JSON.stringify({ sets: [10, 9, 8].map((reps, i) => ({ id: `a${i}`, day: '2026-01-05', exercise: 'barbell-squat', weight: 60, reps })) })))
+  await page.goto(`${site.url}?x#/day/5/barbell-squat`)
+  await expect(page.locator('.sessions').getByText('60 kg × 10, 9, 8')).toBeVisible()
+  await expect(page.locator('.sessions').getByText('3 sets, 27 reps')).toBeVisible()
+  await expect(page.getByText(/5 Jan/)).toBeVisible()
+  await expect(page.getByLabel('Weight', { exact: true })).toHaveValue('60')
+})
+
+test('logs body weight exercises and cardio without a weight', async ({ page }) => {
+  await page.goto(`${site.url}#/day/1/pull-ups`)
+  await page.getByRole('button', { name: 'Save set 1' }).tap()
+  await expect(page.getByRole('heading', { name: 'Today, 1 set, 5 reps' })).toBeVisible()
+  await page.goto(`${site.url}#/day/2/incline-treadmill-walk`)
+  await expect(page.getByLabel(/Weight/)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Save cardio' }).tap()
+  await expect(page.locator('.sessions').getByText('15 min', { exact: true })).toBeVisible()
+})
+
+test('brings everything back from a backup file', async ({ page, browser }) => {
+  await page.goto(`${site.url}#/day/1/pull-ups`)
+  await page.getByRole('button', { name: 'Save set 1' }).tap()
+  await page.locator('.bar a').tap()
+  // Without a share sheet the file is downloaded.
+  await page.evaluate(() => Object.defineProperty(navigator, 'canShare', { value: undefined }))
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a backup' }).tap()])
+  const file = await download.path()
+  const other = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage()
+  await other.goto(`${site.url}#/day/1`)
+  await other.getByLabel('Restore a backup').setInputFiles(file)
+  await expect(other.getByText('Backup restored.')).toBeVisible()
+  await expect(other.locator('.lifts li').first()).toContainText('1 of 3 sets done')
+  await other.getByLabel('Restore a backup').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('nope') })
+  await expect(other.getByText('That is not a GYMApp backup.')).toBeVisible()
 })

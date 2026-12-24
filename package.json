@@ -10,7 +10,8 @@
     "sync-data": "node scripts/sync-data.mjs",
     "test": "vitest run src",
     "test:e2e": "npm run build && playwright test",
-    "posters": "node scripts/make-posters.mjs"
+    "posters": "node scripts/make-posters.mjs",
+    "publish-app": "sh scripts/publish.sh"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

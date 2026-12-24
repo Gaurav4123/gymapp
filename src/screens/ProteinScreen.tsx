@@ -1,14 +1,16 @@
 import { type FormEvent, useState } from 'react'
 import { TabBar } from '../components/TabBar'
 import { add, dateOf, dayKey, type Entry, type Food, foods, goalFor, GRAMS_PER_KG, lastDays, type Log, onDay, recentFoods, remove, total } from '../protein/protein'
-import { useProteinLog } from '../protein/store'
+import { proteinStore } from '../protein/store'
 
 /** Bigger portions look like heavier plates. */
 const plate = (grams: number) => (grams >= 30 ? 'red' : grams >= 20 ? 'blue' : grams >= 12 ? 'yellow' : 'green')
 const number = (text: string) => Number(text.replace(',', '.'))
 
 export function ProteinScreen() {
-  const { log, save, failed } = useProteinLog()
+  const log = proteinStore.useValue()
+  const failed = proteinStore.useFailed()
+  const save = proteinStore.set
   const [picked, setPicked] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
   const [removed, setRemoved] = useState<Entry | null>(null)

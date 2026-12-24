@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { SetLog } from '../components/SetLog'
 import { Stage, type Shown } from '../components/Stage'
 import { type Day, exercise, restText } from '../data'
+import { useAwake } from '../useAwake'
 
 const units: Record<string, string> = { reps: 'Reps', sec: 'Seconds', min: 'Minutes' }
 
@@ -9,6 +11,7 @@ export function ExerciseScreen({ plan, at }: { plan: Day; at: number }) {
   const e = exercise(target.id)!
   const [shown, setShown] = useState<Shown>({ mistake: null, wrong: false })
   const [muscle, setMuscle] = useState(0)
+  useAwake()
   const link = (i: number) => `#/day/${plan.day}/${plan.exercises[i].id}`
   const following = plan.exercises[at + 1]
 
@@ -31,6 +34,8 @@ export function ExerciseScreen({ plan, at }: { plan: Day; at: number }) {
           <div><dt>{units[target.unit]}</dt><dd>{target.min}–{target.max}</dd></div>
           {target.rest > 0 && <div><dt>Rest</dt><dd>{restText(target.rest).replace(/ .*/, '')}<small>{target.rest < 60 ? ' sec' : ' min'}</small></dd></div>}
         </dl>
+
+        <SetLog target={target} />
 
         <section>
           <h2>Set up</h2>

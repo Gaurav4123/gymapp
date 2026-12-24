@@ -1,6 +1,10 @@
+import { Backup } from '../components/Backup'
 import { Offline } from '../components/Offline'
 import { TabBar } from '../components/TabBar'
 import { amount, dayNames, exercise, nextWorkout, type Target, workout } from '../data'
+import { setsOn } from '../lifts/lifts'
+import { liftStore } from '../lifts/store'
+import { dayKey } from '../protein/protein'
 
 function finish(all: Target[]) {
   const cardio = all.some((e) => e.finisher && e.unit === 'min')
@@ -14,6 +18,7 @@ function summary(all: Target[]) {
 
 export function DayScreen({ day, now }: { day: number; now: number }) {
   const plan = workout(day)
+  const log = liftStore.useValue()
   const next = nextWorkout(day)
   const when = day === now ? 'Today' : dayNames[day - 1]
 
@@ -53,6 +58,7 @@ export function DayScreen({ day, now }: { day: number; now: number }) {
           <ol className="lifts">
             {plan.exercises.map((target, i) => {
               const e = exercise(target.id)!
+              const done = setsOn(log, e.id, dayKey()).length
               const starts = target.finisher && !plan.exercises[i - 1]?.finisher
               return (
                 <li key={e.id} className={starts ? 'finisher' : undefined}>
@@ -62,7 +68,11 @@ export function DayScreen({ day, now }: { day: number; now: number }) {
                     <img src={`./posters/${e.id}.webp`} alt="" width="76" height="76" loading="lazy" />
                     <span className="text">
                       <b>{e.name}</b>
-                      <span>{e.muscles.slice(0, 2).map((m) => m.name).join(', ')}</span>
+                      {done ? (
+                        <span className="done">{target.unit === 'min' ? 'Done today' : `${done} of ${target.sets} sets done`}</span>
+                      ) : (
+                        <span>{e.muscles.slice(0, 2).map((m) => m.name).join(', ')}</span>
+                      )}
                     </span>
                     <span className="amount">{amount(target)}</span>
                   </a>
@@ -84,6 +94,7 @@ export function DayScreen({ day, now }: { day: number; now: number }) {
         </a>
       )}
       <Offline />
+      <Backup />
       <TabBar at="workout" />
     </div>
   )
