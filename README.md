@@ -46,7 +46,7 @@ There is nothing to download from an app store. You add it to your Home Screen f
 
 **Your own plan**
 - Swap, add, remove and reorder exercises, and change sets, reps, seconds or minutes, and rest.
-- Search all exercises, or see only those that suit the day or a muscle.
+- Search all exercises, or see only those that suit the day, a muscle or your equipment, such as kettlebells.
 - Rename a day, train on a rest day, or make a training day a rest day.
 - Undo, and one tap back to the starting plan.
 

@@ -481,3 +481,18 @@ test('is called Ironbook on the Home Screen and has a logo', async ({ page, requ
   expect([manifest.name, manifest.short_name]).toEqual(['Ironbook', 'Ironbook'])
   for (const { src } of manifest.icons) expect((await request.get(site.url + src)).status()).toBe(200)
 })
+
+test('finds exercises by equipment, for the day or for every muscle', async ({ page }) => {
+  await page.goto(`${site.url}#/2026-12-21/add`)
+  for (const menu of await page.locator('.find select').all()) expect((await menu.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  await page.getByLabel('Equipment').selectOption('Kettlebell')
+  await expect(page.locator('.found')).toContainText('9 exercises')
+  await page.getByRole('button', { name: 'Show all 36' }).tap()
+  await expect(page.locator('.found')).toContainText('36 exercises')
+  await expect(page.getByLabel('Equipment')).toHaveValue('Kettlebell')
+  await page.getByLabel('Muscle').selectOption('Obliques')
+  await expect(page.locator('.rows li')).toHaveCount(2)
+  await page.getByRole('button', { name: /^Kettlebell Windmill/ }).tap()
+  await expect(page.locator('.rows > li')).toHaveCount(9)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})

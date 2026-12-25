@@ -275,6 +275,7 @@ h1, h2 { line-height: 1.05; text-wrap: balance; }
 .editor > p, .picker > p { color: var(--soft); margin-block: .25rem 1rem; }
 .editor label.name, .picker label { display: grid; gap: .3125rem; font-size: .9375rem; font-weight: 550; margin-block-end: 1rem; }
 .editor input, .picker input, .picker select { inline-size: 100%; min-block-size: 3rem; padding-inline: .875rem; font: inherit; font-size: 1.0625rem; font-weight: 500; color: var(--ink); background: var(--sheet); border: 1px solid var(--soft); border-radius: .875rem; }
+.picker select { appearance: none; padding-inline-end: 2.25rem; text-overflow: ellipsis; background: var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314181c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .75rem center / 1.125rem; }
 .rows { list-style: none; padding: 0; margin-inline: -1rem; background: var(--sheet); border-block: 1px solid var(--line); }
 .rows:empty { display: none; }
 .rows > li + li { border-block-start: 1px solid var(--line); }
@@ -297,7 +298,9 @@ h1, h2 { line-height: 1.05; text-wrap: balance; }
 .found { display: flex; align-items: center; justify-content: space-between; min-block-size: 2.875rem; color: var(--soft); }
 .found button { color: var(--ink); }
 .more { display: grid; justify-items: center; margin-block-start: 1rem; }
-.find { display: grid; grid-template-columns: 1fr 9.5rem; gap: .625rem; }
+.find { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .625rem; }
+.find label:first-child { grid-column: 1 / -1; }
+.picker .find label { margin-block-end: .625rem; min-inline-size: 0; }
 .toast { position: fixed; z-index: 5; inset-inline: 1rem; inset-block-end: calc(env(safe-area-inset-bottom) + 1rem); max-inline-size: 32rem; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; min-block-size: 3.25rem; padding-inline: 1rem .25rem; border-radius: .875rem; background: var(--ink); color: var(--floor); font-weight: 650; }
 .toast button { min-block-size: 2.75rem; padding-inline: .875rem; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
 

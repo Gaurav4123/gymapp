@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Back } from '../components/Back'
-import { exercise, library, muscles } from '../data'
+import { equipment, exercise, library, muscles } from '../data'
 import { addExercise, suitsDay, swapExercise, type Workout } from '../plan/plan'
 import { planStore, usePlan } from '../plan/store'
 
@@ -13,6 +13,7 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
   // A muscle, 'day' for what suits this day, or '' for everything.
   const start = old?.muscles[0].name ?? (suits ? 'day' : '')
   const [muscle, setMuscle] = useState(start)
+  const [gear, setGear] = useState('')
   const [count, setCount] = useState(40)
   const used = new Set(workout.exercises.map((t) => t.id))
   const wanted = words.toLowerCase().split(/[\s-]+/)
@@ -21,7 +22,7 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
     const joined = spaced.replaceAll(' ', '')
     return wanted.every((w) => spaced.includes(w) || joined.includes(w))
   }
-  const named = library.filter((e) => !used.has(e.id) && fits(e.name))
+  const named = library.filter((e) => !used.has(e.id) && (!gear || e.gear === gear) && fits(e.name))
   const found = named.filter((e) => !muscle || (muscle === 'day' ? suits?.(e) : e.muscles[0].name === muscle))
   const { date, day, turn } = workout
 
@@ -52,9 +53,18 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
             {muscles.map((m) => <option key={m}>{m}</option>)}
           </select>
         </label>
+        <label>Equipment
+          <select value={gear} onChange={(e) => {
+            setGear(e.target.value)
+            setCount(40)
+          }}>
+            <option value="">All</option>
+            {equipment.map((g) => <option key={g}>{g}</option>)}
+          </select>
+        </label>
       </div>
       <div className="found">
-        <p role="status">{found.length === 1 ? '1 exercise' : `${found.length} exercises`}{named.length === 0 && '. Try fewer words.'}</p>
+        <p role="status">{found.length === 1 ? '1 exercise' : `${found.length} exercises`}{named.length === 0 && '. Try fewer words, or other equipment.'}</p>
         {found.length < named.length ? (
           <button className="link" onClick={() => show('')}>Show all {named.length}</button>
         ) : (
