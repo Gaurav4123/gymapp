@@ -19,6 +19,7 @@ export function ProgressScreen({ picked, today }: { picked: string; today: strin
   const log = liftStore.useValue()
   const protein = proteinStore.useValue()
   const plan = usePlan()
+  const [open, setOpen] = useState(false)
   const [month, setMonth] = useState(picked.slice(0, 7))
 
   const [year, number] = month.split('-').map(Number)
@@ -26,12 +27,12 @@ export function ProgressScreen({ picked, today }: { picked: string; today: strin
   const trained = [...colours.keys()].filter((d) => d.startsWith(month)).length
   const sets = log.sets.filter((s) => s.day.startsWith(month)).length
   // Replacing keeps the back button useful: it does not walk through every date.
-  const pick = (day: string) => location.replace(`#/progress/${day}`)
-  const move = (by: number) => {
-    const next = dayKey(new Date(year, number - 1 + by, 1)).slice(0, 7)
-    setMonth(next)
-    pick(next === today.slice(0, 7) ? today : `${next}-01`)
+  const pick = (day: string) => {
+    setOpen(false)
+    setMonth(day.slice(0, 7))
+    location.replace(`#/progress/${day}`)
   }
+  const move = (by: number) => setMonth(dayKey(new Date(year, number - 1 + by, 1)).slice(0, 7))
   const did = onDate(log, picked)
   const bests = newBests(log, picked)
   const grams = total(protein, picked)
@@ -43,8 +44,16 @@ export function ProgressScreen({ picked, today }: { picked: string; today: strin
   return (
     <div className="progress tabbed">
       <ProgressTabs at="calendar" />
+      <h1>
+        <button className="choose" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v13H4zM4 11h16M8.5 4v4M15.5 4v4" /></svg>
+          <span>{picked === today && 'Today, '}{longDate(picked)}</span>
+          <svg className="turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg>
+        </button>
+      </h1>
+      {open && <div className="calendar">
       <header className="month">
-        <h1>{dateOf(`${month}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</h1>
+        <h2>{dateOf(`${month}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</h2>
         <button aria-label="Previous month" onClick={() => move(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
@@ -76,9 +85,9 @@ export function ProgressScreen({ picked, today }: { picked: string; today: strin
           )
         })}
       </div>
+      </div>}
 
       <section className="did" aria-live="polite">
-        <h2>{longDate(picked)}</h2>
         {past && did.length === 0 && <p>Nothing logged on this date.</p>}
         {!past && !workout && <p>Rest day.</p>}
         <ul>

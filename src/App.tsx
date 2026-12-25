@@ -40,6 +40,9 @@ function useToday() {
   return day
 }
 
+/** Where the exercise was opened: the calendar, or else the workout itself. */
+let calendar = ''
+
 const isDate = (text?: string) => /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(text ?? '')
 
 export function App() {
@@ -59,6 +62,7 @@ export function App() {
 
   if (page === 'protein') return <ProteinScreen />
   if (strength) return <StrengthScreen />
+  if (progress) calendar = `#/progress/${isDate(second) ? second : today}`
   if (progress) return <ProgressScreen picked={isDate(second) ? second : today} today={today} />
 
   const workout = workoutOn(plan, date)
@@ -67,6 +71,7 @@ export function App() {
   if (workout && second === 'add') return <PickScreen workout={workout} after="plan" />
   if (workout && second === 'edit' && has(third)) return <PickScreen workout={workout} swap={third} after="plan" />
   if (workout && second === 'swap' && has(third)) return <PickScreen workout={workout} swap={third} after="exercise" />
-  if (workout && has(second)) return <ExerciseScreen key={`${date}/${second}`} plan={workout} at={workout.exercises.findIndex((e) => e.id === second)} />
+  if (workout && has(second)) return <ExerciseScreen key={`${date}/${second}`} plan={workout} at={workout.exercises.findIndex((e) => e.id === second)} back={calendar || `#/${date}`} />
+  calendar = ''
   return <DayScreen date={date} today={today} />
 }

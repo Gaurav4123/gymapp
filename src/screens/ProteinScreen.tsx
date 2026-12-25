@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from 'react'
+import { Back } from '../components/Back'
 import { Foods } from '../components/Foods'
 import { TabBar } from '../components/TabBar'
 import { add, dateOf, dayKey, type Entry, type Food, foods, goalFor, GRAMS_PER_KG, keepFood, lastDays, type Log, onDay, remove, sameFood, total } from '../protein/protein'
@@ -50,7 +51,7 @@ export function ProteinScreen() {
       <div className="loaded">
         <header>
           <h1>Protein</h1>
-          <button onClick={() => setEditing(true)}>Goal {goal} g</button>
+          <span>Goal {goal} g</span>
         </header>
         <p className="count" aria-live="polite">
           <b>{eaten}</b> g
@@ -134,6 +135,10 @@ export function ProteinScreen() {
           })}
         </div>
       </section>
+      <div className="more"><button className="link" onClick={() => {
+        setEditing(true)
+        scrollTo(0, 0)
+      }}>Change goal</button></div>
       <TabBar at="protein" />
     </div>
   )
@@ -175,6 +180,7 @@ function Goal({ log, onSave, onCancel }: { log: Log; onSave: (goal: number, weig
       event.preventDefault()
       if (valid) onSave(value, sane ? kg : null)
     }}>
+      {onCancel && <Back onClick={onCancel} />}
       <h1>{log.goal ? 'Change your goal' : 'Set your protein goal'}</h1>
       <p>To lose fat and keep muscle, eat about {GRAMS_PER_KG} g of protein a day for each kg you weigh. If you have a lot of weight to lose, enter your target weight instead.</p>
       <label>Your weight (kg)
@@ -189,7 +195,6 @@ function Goal({ log, onSave, onCancel }: { log: Log; onSave: (goal: number, weig
         <input value={goal} inputMode="numeric" maxLength={3} autoComplete="off" placeholder="140" onChange={(e) => setGoal(e.target.value)} />
       </label>
       <button className="go" disabled={!valid}>Save goal</button>
-      {onCancel && <button type="button" className="cancel" onClick={onCancel}>Cancel</button>}
       <p className="note">If you have kidney disease, ask your doctor before eating more protein.</p>
     </form>
   )

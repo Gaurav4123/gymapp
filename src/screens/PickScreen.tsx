@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Back } from '../components/Back'
 import { exercise, library, muscles } from '../data'
 import { addExercise, suitsDay, swapExercise, type Workout } from '../plan/plan'
 import { planStore, usePlan } from '../plan/store'
@@ -36,9 +37,7 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
   return (
     <div className="picker">
       <header className="head">
-        <a href={after === 'exercise' ? `#/${date}/${swap}` : `#/${date}/edit`} aria-label="Back">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-        </a>
+        <Back to={after === 'exercise' ? `#/${date}/${swap}` : `#/${date}/edit`} />
         <h1>{old ? `Swap ${old.name}` : 'Add an exercise'}</h1>
       </header>
       <div className="find">

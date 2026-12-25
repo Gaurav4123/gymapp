@@ -39,6 +39,7 @@ export function DayScreen({ date, today }: { date: string; today: string }) {
       <header className="hero">
         <div className="when">
           <p>{date === today && 'Today, '}{longDate(date)}</p>
+          {date !== today && <a className="pill" href="#/" aria-label="Back to today">Today</a>}
           <a href={`#/${shiftDate(date, -7)}`} aria-label="Week before">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           </a>

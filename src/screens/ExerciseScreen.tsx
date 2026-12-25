@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Back } from '../components/Back'
 import { SetLog } from '../components/SetLog'
 import { Stage, type Shown } from '../components/Stage'
 import { exercise } from '../data'
@@ -7,7 +8,7 @@ import { useAwake } from '../useAwake'
 
 const units: Record<string, string> = { reps: 'Reps', sec: 'Seconds', min: 'Minutes' }
 
-export function ExerciseScreen({ plan, at }: { plan: Workout; at: number }) {
+export function ExerciseScreen({ plan, at, back }: { plan: Workout; at: number; back: string }) {
   const target = plan.exercises[at]
   const e = exercise(target.id)!
   const [shown, setShown] = useState<Shown>({ mistake: null, wrong: false })
@@ -20,9 +21,7 @@ export function ExerciseScreen({ plan, at }: { plan: Workout; at: number }) {
     <div className="exercise" data-plate={plan.plate}>
       <div className="pinned">
         <header className="bar">
-          <a href={`#/${plan.date}`} aria-label={`Back to ${plan.title}`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-          </a>
+          <Back to={back} />
           <h1>{e.name}</h1>
           <span aria-label={`Exercise ${at + 1} of ${plan.exercises.length}`}>{at + 1}/{plan.exercises.length}</span>
         </header>
@@ -101,7 +100,7 @@ export function ExerciseScreen({ plan, at }: { plan: Workout; at: number }) {
         {following ? (
           <a className="go" href={link(at + 1)}><small>Next</small>{exercise(following.id)!.name}</a>
         ) : (
-          <a className="go" href={`#/${plan.date}`}>Back to {plan.title}</a>
+          <a className="go" href={back}>Finish</a>
         )}
       </div>
     </div>

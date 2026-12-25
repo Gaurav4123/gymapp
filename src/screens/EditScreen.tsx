@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from 'react'
+import { Back } from '../components/Back'
 import { dayNames, exercise } from '../data'
 import { addDay, amount, changeTarget, defaultPlan, moveExercise, type PlannedDay, ranges, removeDay, removeExercise, renameDay, restText, type Target, weekday, workoutOn } from '../plan/plan'
 import { planStore, usePlan } from '../plan/store'
@@ -28,9 +29,7 @@ export function EditScreen({ date }: { date: string }) {
   return (
     <div className="editor" data-plate={workout?.plate ?? 'ink'}>
       <header className="head">
-        <a href={`#/${date}`} aria-label="Back to the workout">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-        </a>
+        <Back to={`#/${date}`} />
         <h1>{workout ? `Change ${name}` : `Add a ${name} workout`}</h1>
       </header>
 
