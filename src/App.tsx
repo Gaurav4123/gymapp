@@ -9,6 +9,7 @@ import { ExerciseScreen } from './screens/ExerciseScreen'
 import { PickScreen } from './screens/PickScreen'
 import { ProgressScreen } from './screens/ProgressScreen'
 import { ProteinScreen } from './screens/ProteinScreen'
+import { StrengthScreen } from './screens/StrengthScreen'
 
 /**
  * Addresses:
@@ -16,7 +17,7 @@ import { ProteinScreen } from './screens/ProteinScreen'
  *   #/2026-12-25/barbell-squat        one exercise
  *   #/2026-12-25/swap/barbell-squat   another exercise in its place
  *   #/2026-12-25/edit                 change the workout, also /edit/<exercise> and /add
- *   #/progress/2026-12-25, #/protein
+ *   #/progress/2026-12-25, #/progress/strength, #/protein
  */
 function useRoute() {
   const [hash, setHash] = useState(location.hash)
@@ -47,7 +48,8 @@ export function App() {
   const plan = usePlan()
   const progress = page === 'progress'
   const date = isDate(page) ? page : today
-  const place = progress ? page : `${page}/${second}/${third}`
+  const strength = progress && second === 'strength'
+  const place = progress ? `${page}/${strength}` : `${page}/${second}/${third}`
 
   useEffect(() => {
     // Braces matter: newer browsers return a promise here, and React would call it as a clean-up and crash.
@@ -56,6 +58,7 @@ export function App() {
   useEffect(() => void keepOffline(plan.flatMap((d) => d.weeks.flatMap((w) => w.exercises.map((e) => e.id)))), [plan])
 
   if (page === 'protein') return <ProteinScreen />
+  if (strength) return <StrengthScreen />
   if (progress) return <ProgressScreen picked={isDate(second) ? second : today} today={today} />
 
   const workout = workoutOn(plan, date)

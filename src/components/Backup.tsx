@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { restoreBackup, saveBackup } from '../backup'
+import { longDate } from '../dates'
+import { reminderStore } from '../reminderStore'
 
 export function Backup() {
   const [message, setMessage] = useState('')
+  const { saved } = reminderStore.useValue()
   return (
     <div className="backup">
       <button onClick={() => saveBackup().catch(() => setMessage('The backup could not be saved.'))}>Save a backup</button>
@@ -22,6 +25,7 @@ export function Backup() {
         }} />
       </label>
       <p role="status">{message}</p>
+      {saved && <p>Last backup: {longDate(saved)}</p>}
     </div>
   )
 }

@@ -1,8 +1,10 @@
 import { type FormEvent, useEffect, useState } from 'react'
 import type { Target } from '../plan/plan'
 import { describeSets, type LiftSet, needsWeight, perDumbbell, type Session, sessions, setsOn, suggest } from '../lifts/lifts'
+import { progress } from '../lifts/progress'
 import { liftStore } from '../lifts/store'
 import { dateOf, dayKey } from '../protein/protein'
+import { Chart } from './Chart'
 
 const number = (text: string) => Number(text.trim().replace(',', '.'))
 const names: Record<string, [label: string, step: number]> = { reps: ['Reps', 1], sec: ['Seconds', 5], min: ['Minutes', 1] }
@@ -82,6 +84,7 @@ export function SetLog({ target, date }: { target: Target; date: string }) {
       {all.length > 0 && (
         <>
           <h2 className="history">History</h2>
+          {all.length > 1 && <Chart id={id} unit={unit} {...progress(log, id)} />}
           <ul className="sessions">
             {all.map((s) => (
               <li key={s.day}>

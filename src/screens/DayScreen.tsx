@@ -1,6 +1,7 @@
 import { shiftDate, weekDates } from '../calendar/calendar'
 import { Backup } from '../components/Backup'
 import { finish, Lifts } from '../components/Lifts'
+import { Remind } from '../components/Remind'
 import { Offline } from '../components/Offline'
 import { TabBar } from '../components/TabBar'
 import { dayNames } from '../data'
@@ -49,6 +50,7 @@ export function DayScreen({ date, today }: { date: string; today: string }) {
         <p className="sum">{!workout ? 'Recover, or catch up on a workout you missed.' : workout.exercises.length ? summary(workout) : 'No exercises yet.'}</p>
         <a className="link" href={`#/${date}/edit`}>{workout ? 'Change this workout' : 'Add a workout'}</a>
       </header>
+      <Remind today={today} />
 
       {workout && workout.exercises.length > 0 && (
         <>

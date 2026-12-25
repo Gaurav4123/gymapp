@@ -16,11 +16,13 @@ export interface Log {
   goal: number | null
   weight: number | null
   entries: Entry[]
+  /** Your own foods, the newest first. */
+  foods: Food[]
   /** The formula the goal was made with. Logs without it used 1.8 g per kg. */
   rule: 2
 }
 
-export const empty: Log = { goal: null, weight: null, entries: [], rule: 2 }
+export const empty: Log = { goal: null, weight: null, entries: [], foods: [], rule: 2 }
 
 /** Rounded, typical values. Labels and portions differ. */
 export const foods: Food[] = [
@@ -68,7 +70,23 @@ export const remove = (log: Log, id: string): Log => ({ ...log, entries: log.ent
 export const onDay = (log: Log, day: string) => log.entries.filter((e) => e.day === day)
 export const total = (log: Log, day: string) => onDay(log, day).reduce((sum, e) => sum + e.grams, 0)
 
-/** Foods you typed in yourself, to add again with one tap. */
+export const sameFood = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
+
+/** Keeps a food for next time. One with the same name gets the new amount. */
+export function keepFood(log: Log, food: Food): Log {
+  const old = log.foods.find((f) => sameFood(f.name, food.name))
+  if (!old) return { ...log, foods: [food, ...log.foods] }
+  return { ...log, foods: log.foods.map((f) => (f === old ? { ...(old.portion && { portion: old.portion }), ...food } : f)) }
+}
+
+export const changeFood = (log: Log, name: string, food: Food): Log => ({
+  ...log,
+  foods: log.foods.filter((f) => f.name === name || !sameFood(f.name, food.name)).map((f) => (f.name === name ? food : f)),
+})
+
+export const dropFood = (log: Log, name: string): Log => ({ ...log, foods: log.foods.filter((f) => f.name !== name) })
+
+/** Foods typed in before there was a list of your own. */
 export function recentFoods(log: Log, known: string[], most = 6): Food[] {
   const found = new Map<string, Food>()
   for (const { name, grams } of [...log.entries].reverse()) {
@@ -86,12 +104,11 @@ export function parse(text: string | null): Log {
     const weight = positive(saved?.weight) ? saved.weight : null
     let goal = positive(saved?.goal) ? saved.goal : null
     if (weight && saved?.rule !== 2 && goal === roundTo5(weight * 1.8)) goal = goalFor(weight)
-    return {
-      goal,
-      weight,
-      rule: 2,
-      entries: entries.filter((e) => typeof e?.id === 'string' && typeof e.day === 'string' && typeof e.name === 'string' && positive(e.grams)),
-    }
+    const good = entries.filter((e) => typeof e?.id === 'string' && typeof e.day === 'string' && typeof e.name === 'string' && positive(e.grams))
+    const own = Array.isArray(saved?.foods)
+      ? saved.foods.filter((f) => typeof f?.name === 'string' && f.name.trim() !== '' && positive(f.grams) && (f.portion === undefined || typeof f.portion === 'string'))
+      : recentFoods({ ...empty, entries: good }, foods.map((f) => f.name))
+    return { goal, weight, rule: 2, entries: good, foods: own }
   } catch {
     return empty
   }

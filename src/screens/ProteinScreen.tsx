@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react'
+import { Foods } from '../components/Foods'
 import { TabBar } from '../components/TabBar'
-import { add, dateOf, dayKey, type Entry, type Food, foods, goalFor, GRAMS_PER_KG, lastDays, type Log, onDay, recentFoods, remove, total } from '../protein/protein'
+import { add, dateOf, dayKey, type Entry, type Food, foods, goalFor, GRAMS_PER_KG, keepFood, lastDays, type Log, onDay, remove, sameFood, total } from '../protein/protein'
 import { proteinStore } from '../protein/store'
 
 /** Bigger portions look like heavier plates. */
@@ -13,6 +14,7 @@ export function ProteinScreen() {
   const save = proteinStore.set
   const [picked, setPicked] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
+  const [changing, setChanging] = useState(false)
   const [removed, setRemoved] = useState<Entry | null>(null)
   const today = dayKey()
   const week = lastDays(today)
@@ -35,12 +37,13 @@ export function ProteinScreen() {
   const eaten = total(log, day)
   const left = goal - eaten
   const entries = onDay(log, day)
-  const eat = (food: Food) => {
+  const eat = (food: Food, keep = false) => {
     setRemoved(null)
-    save(add(log, { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, day, name: food.name, grams: food.grams }))
+    save(add(keep ? keepFood(log, food) : log, { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, day, name: food.name, grams: food.grams }))
   }
   const top = Math.max(goal, ...week.map((d) => total(log, d)))
-  const mine = recentFoods(log, foods.map((f) => f.name))
+  // Your own amount wins over the built-in one.
+  const shown = [...log.foods, ...foods.filter((f) => !log.foods.some((m) => sameFood(m.name, f.name)))]
 
   return (
     <div className="protein tabbed">
@@ -66,9 +69,13 @@ export function ProteinScreen() {
       {failed && <p className="warning" role="alert">This could not be saved on your phone. Turn off Private Browsing, or free up some space.</p>}
 
       <section>
-        <h2>Tap what you ate</h2>
+        <div className="top">
+          <h2>{changing ? 'Your foods' : 'Tap what you ate'}</h2>
+          {!changing && log.foods.length > 0 && <button className="link" onClick={() => setChanging(true)}>Change your foods</button>}
+        </div>
+        {changing ? <Foods log={log} onSave={save} onDone={() => setChanging(false)} /> : <>
         <div className="foods">
-          {[...mine, ...foods].map((f) => (
+          {shown.map((f) => (
             <button key={f.name} onClick={() => eat(f)} aria-label={`Add ${f.name}, ${f.grams} grams of protein`}>
               <span><b>{f.name}</b><small>{f.portion ?? 'Added by you'}</small></span>
               <em>{f.grams} g</em>
@@ -76,6 +83,7 @@ export function ProteinScreen() {
           ))}
         </div>
         <Custom onAdd={eat} />
+        </>}
       </section>
 
       <section>
@@ -131,23 +139,26 @@ export function ProteinScreen() {
   )
 }
 
-function Custom({ onAdd }: { onAdd: (food: Food) => void }) {
+function Custom({ onAdd }: { onAdd: (food: Food, keep: boolean) => void }) {
   const [name, setName] = useState('')
   const [grams, setGrams] = useState('')
+  const [keep, setKeep] = useState(true)
   const value = number(grams)
   const valid = value > 0 && value <= 300
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (!valid) return
-    onAdd({ name: name.trim(), grams: Math.round(value) || 1 })
+    onAdd({ name: name.trim(), grams: Math.round(value) || 1 }, keep && name.trim() !== '')
     setName('')
     setGrams('')
+    setKeep(true)
   }
   return (
     <form className="custom" onSubmit={submit}>
       <label>Something else<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Protein bar" maxLength={40} autoComplete="off" /></label>
       <label>Protein (g)<input value={grams} onChange={(e) => setGrams(e.target.value)} placeholder="20" inputMode="decimal" maxLength={5} autoComplete="off" /></label>
       <button disabled={!valid}>Add</button>
+      <label className="keep"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} />Keep in your foods</label>
     </form>
   )
 }

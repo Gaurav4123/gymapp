@@ -2,18 +2,18 @@ import { useState } from 'react'
 import { monthDays, newBests, onDate, plates } from '../calendar/calendar'
 import { Lifts } from '../components/Lifts'
 import { TabBar } from '../components/TabBar'
-import { dayNames, exercise } from '../data'
+import { ProgressTabs } from '../components/ProgressTabs'
+import { dayNames } from '../data'
 import { longDate } from '../dates'
 import { describeSets } from '../lifts/lifts'
 import { liftStore } from '../lifts/store'
+import { nameOf } from '../names'
 import { newTarget, workoutOn } from '../plan/plan'
 import { usePlan } from '../plan/store'
 import { dateOf, dayKey, total } from '../protein/protein'
 import { proteinStore } from '../protein/store'
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
-/** An exercise that has left the library still has its id. */
-const nameOf = (id: string) => exercise(id)?.name ?? id.replaceAll('-', ' ').replace(/^./, (c) => c.toUpperCase())
 
 export function ProgressScreen({ picked, today }: { picked: string; today: string }) {
   const log = liftStore.useValue()
@@ -42,6 +42,7 @@ export function ProgressScreen({ picked, today }: { picked: string; today: strin
 
   return (
     <div className="progress tabbed">
+      <ProgressTabs at="calendar" />
       <header className="month">
         <h1>{dateOf(`${month}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</h1>
         <button aria-label="Previous month" onClick={() => move(-1)}>

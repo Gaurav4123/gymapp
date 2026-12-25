@@ -2,15 +2,18 @@
 
 A free gym app for your phone. It shows the workout of each day, every exercise in 3D, and keeps track of your sets and protein. It works without internet, and there is no account.
 
+**Your data stays on your device.** What you log is never sent anywhere. Everyone who uses the app has only their own data, on their own phone. [More about your data](#your-data)
+
 <img src="docs/screens.webp" alt="The workout of a day, the calendar, an exercise in 3D, and changing a workout" width="100%">
 
 ## What it does
 
 - **Workout of any date.** The starting plan is back and biceps, chest and triceps, shoulders and forearms, legs, and a day for obliques and cardio. On the double days the focus changes every Monday, for example a back week and then a biceps week.
 - **681 exercises in 3D.** Turn the model, slow it down, see which muscles work and what the common mistakes look like.
+- **Strength charts.** A line for each exercise, from your own log.
 - **Set log.** Weight, reps, rest timer, your last sessions and new bests.
 - **Calendar.** What you did on a date, and what is planned.
-- **Protein tracker.** The goal is 2 g for each kg of body weight, and you can change it.
+- **Protein tracker.** The goal is 2 g for each kg of body weight, and you can change it. Your own foods and meals are kept, to add with one tap.
 
 ## Put it on your phone
 
@@ -29,7 +32,7 @@ On days with two versions, you change the week that is on the screen. The other 
 
 ## Your data
 
-Everything you log stays in the browser on your phone. Nobody else can see it, including the person who runs the site. That also means it is gone if you clear the browser's data or lose the phone, so use **Save a backup** now and then. **Restore a backup** brings it back, also on another phone.
+Your sets, protein, foods and changes to the plan stay in the browser on your phone. The app has no server or account and doesn't send them anywhere, so nobody else can see them, including the person who runs the site. That also means it is gone if you clear the browser's data or lose the phone, so the app reminds you every weekend to use **Save a backup**. The file goes only where you put it. **Restore a backup** brings it back, also on another phone.
 
 ## Put up your own copy
 

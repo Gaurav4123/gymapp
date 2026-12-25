@@ -301,3 +301,51 @@ h1, h2 { line-height: 1.05; text-wrap: balance; }
 .find { display: grid; grid-template-columns: 1fr 9.5rem; gap: .625rem; }
 .toast { position: fixed; z-index: 5; inset-inline: 1rem; inset-block-end: calc(env(safe-area-inset-bottom) + 1rem); max-inline-size: 32rem; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; min-block-size: 3.25rem; padding-inline: 1rem .25rem; border-radius: .875rem; background: var(--ink); color: var(--floor); font-weight: 650; }
 .toast button { min-block-size: 2.75rem; padding-inline: .875rem; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Calendar or strength */
+.switch { display: grid; grid-template-columns: 1fr 1fr; gap: .1875rem; padding: .1875rem; margin-block-end: .75rem; border-radius: .875rem; background: var(--line); }
+.switch a { display: grid; place-items: center; min-block-size: 2.625rem; border-radius: .6875rem; font-weight: 600; }
+.switch [aria-current] { background: var(--sheet); font-weight: 700; }
+.progress > h1 { font-size: 1.625rem; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; margin-block: .75rem .375rem; }
+.strength { list-style: none; padding: 0; margin: 1rem -1rem 0; background: var(--sheet); border-block: 1px solid var(--line); }
+.strength:empty { display: none; }
+.strength > li { padding-inline: 1rem; }
+.strength > li + li { border-block-start: 1px solid var(--line); }
+.strength > li > details > summary { display: grid; grid-template-columns: 1fr auto; gap: .125rem .75rem; padding-block: .75rem; list-style: none; cursor: pointer; }
+.strength summary::-webkit-details-marker { display: none; }
+.strength summary span { font-weight: 700; white-space: nowrap; }
+.strength summary small { grid-column: 1 / -1; font-size: .9375rem; color: var(--soft); }
+.table > summary { display: grid; align-items: center; min-block-size: 2.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+.table ul { list-style: none; padding: 0 0 .75rem; }
+.table li { display: grid; padding-block: .5rem; border-block-start: 1px solid var(--line); }
+.table li b { font-weight: 600; }
+.table li span { color: var(--soft); }
+
+.chart { padding-block: .25rem .5rem; }
+.chart .title { font-size: .9375rem; color: var(--soft); margin: 0; }
+.chart svg { inline-size: 100%; block-size: auto; stroke-width: 1; touch-action: pan-y; }
+.chart text { font-size: 13px; fill: var(--soft); stroke: none; font-variant-numeric: tabular-nums; }
+.chart .grid { stroke: var(--line); }
+.chart .cross { stroke: var(--soft); }
+.chart .curve { stroke: #1a57b8; stroke-width: 2; }
+.chart circle { fill: #1a57b8; stroke: var(--sheet); stroke-width: 2; }
+.exercise .chart circle { stroke: var(--floor); }
+.chart .point { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: .375rem 0 0; color: var(--soft); }
+.chart .point b { color: var(--ink); font-weight: 700; }
+
+/* Weekend backup */
+.remind { display: grid; justify-items: center; gap: .5rem; margin-block-end: 1.25rem; padding: 1rem 1rem .25rem; border-radius: 1rem; background: var(--sheet); }
+.remind h2 { font-size: 1.1875rem; font-weight: 750; justify-self: start; }
+.remind p { color: var(--soft); justify-self: start; }
+.remind .go { inline-size: 100%; background: var(--ink); color: var(--floor); }
+
+/* Your own foods */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 2.875rem; margin-block-end: .25rem; }
+.protein .top h2 { margin: 0; }
+.protein .keep { grid-column: 1 / -1; display: flex; align-items: center; gap: .625rem; min-block-size: 2.75rem; }
+.protein .keep input { inline-size: 1.5rem; min-block-size: 1.5rem; block-size: 1.5rem; accent-color: var(--ink); }
+.mine { display: grid; gap: .75rem; }
+.mine form { display: grid; grid-template-columns: 1fr 5.5rem; gap: .625rem; padding: .875rem; border-radius: 1rem; background: var(--sheet); }
+.mine form label:first-child, .mine .acts { grid-column: 1 / -1; }
+.mine .acts { grid-template-columns: auto auto; }
+.mine .go { background: var(--ink); color: var(--floor); inline-size: 100%; }

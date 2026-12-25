@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { add, dayKey, empty, goalFor, lastDays, onDay, parse, recentFoods, remove, total } from './protein'
+import { add, changeFood, dayKey, dropFood, empty, goalFor, keepFood, lastDays, onDay, parse, recentFoods, remove, total } from './protein'
 
 const eat = (day: string, name: string, grams: number, id = name + day) => ({ id, day, name, grams })
 
@@ -53,4 +53,25 @@ test('starts empty when the saved text is missing or damaged, and drops damaged 
   expect(parse(null)).toEqual(empty)
   expect(parse('{oops')).toEqual(empty)
   expect(parse('{"goal":"x","entries":[{"id":"a"},null]}')).toEqual(empty)
+})
+
+test('keeps your own foods, updates one with the same name, and removes it', () => {
+  let log = keepFood(empty, { name: 'Oats shake', grams: 30, portion: '1 glass' })
+  log = keepFood(log, { name: 'Dal rice', grams: 16 })
+  log = keepFood(log, { name: 'oats shake', grams: 35 })
+  expect(log.foods).toEqual([{ name: 'Dal rice', grams: 16 }, { name: 'oats shake', grams: 35, portion: '1 glass' }])
+  expect(dropFood(log, 'Dal rice').foods.map((f) => f.name)).toEqual(['oats shake'])
+})
+
+test('renames a food without leaving the old one or a double', () => {
+  const log = [{ name: 'Shake', grams: 30 }, { name: 'Bar', grams: 20 }].reduce(keepFood, empty)
+  expect(changeFood(log, 'Shake', { name: 'Big shake', grams: 40 }).foods.map((f) => f.name)).toEqual(['Bar', 'Big shake'])
+  expect(changeFood(log, 'Shake', { name: 'Bar', grams: 40 }).foods).toEqual([{ name: 'Bar', grams: 40 }])
+})
+
+test('takes over the foods typed in before there was a list, once', () => {
+  const entries = [eat('2026-01-05', 'Protein bar', 15), eat('2026-01-05', 'Eggs', 12)]
+  expect(parse(JSON.stringify({ entries })).foods).toEqual([{ name: 'Protein bar', grams: 15 }])
+  expect(parse(JSON.stringify({ entries, foods: [] })).foods).toEqual([])
+  expect(parse(JSON.stringify({ foods: [{ name: 'A', grams: 'x' }, null, { name: 'B', grams: 5 }] })).foods).toEqual([{ name: 'B', grams: 5 }])
 })
