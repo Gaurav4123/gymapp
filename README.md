@@ -8,6 +8,28 @@ A free gym app for your phone. It shows the workout of each day, every exercise 
 
 <img src="public/social.png" alt="Ironbook with an exercise in 3D, the strength charts and the workout of a day" width="100%">
 
+## Use it as an app
+
+There is nothing to download from an app store. You add it to your Home Screen from the browser, and it then opens full screen like any other app.
+
+**iPhone**
+
+1. Open **https://gaurav4123.github.io/gymapp/** in Safari.
+2. Tap the Share button, then **Add to Home Screen**, then **Add**.
+3. Open Ironbook from the Home Screen.
+
+**Android**
+
+1. Open **https://gaurav4123.github.io/gymapp/** in Chrome.
+2. Open the menu (⋮), then tap **Add to Home screen** or **Install app**.
+3. Open Ironbook from the Home screen.
+
+**The first time,** stay online until you see "Saved. Works without internet." at the bottom of the Workout screen. It downloads about 20 MB. After that it also works in a gym without signal.
+
+**Always open it from the Home Screen.** On an iPhone, the app and Safari keep separate data, so what you log in one doesn't show in the other.
+
+**Your first workout:** open today's workout, tap **Start workout**, watch the exercise in 3D, then enter the weight and reps and tap **Save set**. Your charts are under **Progress**, then **Charts**.
+
 ## Features
 
 **Workouts**
@@ -48,15 +70,6 @@ A free gym app for your phone. It shows the workout of each day, every exercise 
 - Free, with no account, ads or tracking.
 - Backup to a file, restore on any phone, and a reminder every weekend.
 - Tells you when a new version is ready.
-
-## Put it on your phone
-
-Open **https://gaurav4123.github.io/gymapp/** in the phone's browser.
-
-- **iPhone:** in Safari, tap Share, then Add to Home Screen.
-- **Android:** in Chrome, open the menu, then Add to Home screen.
-
-Open it once from the Home Screen while you are online and wait for "Saved. Works without internet." It downloads about 20 MB.
 
 ## Make the plan yours
 
