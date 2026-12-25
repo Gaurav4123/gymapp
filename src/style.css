@@ -295,6 +295,8 @@ h1, h2 { line-height: 1.05; text-wrap: balance; }
 .acts button, .acts a { min-block-size: 2.875rem; display: grid; place-items: center; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .acts button:disabled { opacity: .35; }
 .editor .go, .picker .go { inline-size: 100%; margin-block-start: 1rem; }
+.found { display: flex; align-items: center; justify-content: space-between; min-block-size: 2.875rem; color: var(--soft); }
+.found button { color: var(--ink); }
 .more { display: grid; justify-items: center; margin-block-start: 1rem; }
 .find { display: grid; grid-template-columns: 1fr 9.5rem; gap: .625rem; }
 .toast { position: fixed; z-index: 5; inset-inline: 1rem; inset-block-end: calc(env(safe-area-inset-bottom) + 1rem); max-inline-size: 32rem; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; min-block-size: 3.25rem; padding-inline: 1rem .25rem; border-radius: .875rem; background: var(--ink); color: var(--floor); font-weight: 650; }

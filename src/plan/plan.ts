@@ -1,4 +1,4 @@
-import { exercise } from '../data'
+import { type Exercise, exercise } from '../data'
 import start from '../data/plan.json'
 import { dateOf } from '../protein/protein'
 
@@ -125,6 +125,38 @@ export const changeTarget = (plan: PlannedDay[], day: number, turn: number, id: 
       return next
     }),
   )
+
+const back = ['Lats', 'Upper Back', 'Lower Back', 'Traps']
+const shoulders = ['Front Delts', 'Side Delts', 'Rear Delts', 'Traps']
+const legs = ['Quads', 'Hamstrings', 'Glutes', 'Calves', 'Adductors', 'Abductors', 'Tibialis']
+const abs = ['Core', 'Obliques']
+/** Words in the name of a day, and the main muscles that belong to them. */
+const topics: [RegExp, string[]][] = [
+  [/\bback\b/i, back],
+  [/\bbiceps?\b/i, ['Biceps']],
+  [/\bchest\b/i, ['Chest']],
+  [/\btriceps?\b/i, ['Triceps']],
+  [/\b(shoulders?|delts?)\b/i, shoulders],
+  [/\bforearms?\b/i, ['Forearms']],
+  [/\barms?\b/i, ['Biceps', 'Triceps', 'Forearms']],
+  [/\b(legs?|lower body)\b/i, legs],
+  [/\bglutes?\b/i, ['Glutes']],
+  [/\b(abs?|core|obliques?)\b/i, abs],
+  [/\bpull\b/i, [...back, 'Rear Delts', 'Biceps', 'Forearms']],
+  [/\bpush\b/i, ['Chest', 'Front Delts', 'Side Delts', 'Triceps']],
+  [/\bupper body\b/i, [...back, ...shoulders, 'Chest', 'Biceps', 'Triceps', 'Forearms']],
+  [/\bcardio\b/i, []],
+]
+
+/** Tells which exercises suit a day: by its name, or else by its lifts. Undefined when neither says anything. */
+export function suitsDay({ title, weeks }: PlannedDay): ((e: Exercise) => boolean) | undefined {
+  const named = topics.filter(([word]) => word.test(title))
+  const lifts = weeks.flatMap((w) => w.exercises.slice(0, finisherStart(w.exercises)))
+  if (/\bfull body\b/i.test(title) || (!named.length && !lifts.length)) return
+  const wanted = new Set(named.length ? named.flatMap(([, muscles]) => muscles) : lifts.map((t) => exercise(t.id)!.muscles[0].name))
+  const cardio = /\bcardio\b/i.test(title)
+  return (e) => (newTarget(e.id).unit === 'min' ? cardio : wanted.has(e.muscles[0].name))
+}
 
 const plateNames = ['blue', 'red', 'green', 'yellow', 'ink']
 

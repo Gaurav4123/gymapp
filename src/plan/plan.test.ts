@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
-import { exercise } from '../data'
-import { addDay, addExercise, amount, changeTarget, defaultPlan as plan, finisherStart, moveExercise, newTarget, parsePlan, type PlannedDay, removeDay, removeExercise, renameDay, swapExercise, turnOf, workoutOn } from './plan'
+import { exercise, library } from '../data'
+import { addDay, addExercise, amount, changeTarget, defaultPlan as plan, finisherStart, moveExercise, newTarget, parsePlan, type PlannedDay, removeDay, removeExercise, renameDay, suitsDay, swapExercise, turnOf, workoutOn } from './plan'
 
 const all = plan.flatMap((d) => d.weeks.map((w) => ({ ...w, name: `${d.title}, ${w.focus ?? 'every week'}`, day: d.day })))
 const ids = (p: PlannedDay[], date: string) => workoutOn(p, date)?.exercises.map((e) => e.id)
@@ -118,4 +118,27 @@ test('reads back a saved plan and uses none when it is damaged', () => {
 test('has windshield wipers on the obliques day, and wrist and reverse curls every shoulder week', () => {
   expect(ids(plan, '2026-12-26')).toContain('windshield-wipers')
   for (const date of ['2026-12-23', '2026-12-30']) expect(ids(plan, date)).toEqual(expect.arrayContaining(['barbell-wrist-curl', 'reverse-grip-barbell-curl']))
+})
+
+const suited = (p: PlannedDay[], day: number) => {
+  const suits = suitsDay(p.find((d) => d.day === day)!)
+  return suits && [...new Set(library.filter(suits).map((e) => e.muscles[0].name))].sort()
+}
+
+test('knows which exercises suit a day by its name', () => {
+  expect(suited(plan, 1)).toEqual(['Biceps', 'Lats', 'Lower Back', 'Traps', 'Upper Back'])
+  expect(suited(plan, 2)).toEqual(['Chest', 'Triceps'])
+  expect(suited(plan, 3)).toEqual(['Forearms', 'Front Delts', 'Rear Delts', 'Side Delts', 'Traps'])
+  expect(suited(plan, 5)).toEqual(['Abductors', 'Adductors', 'Calves', 'Glutes', 'Hamstrings', 'Quads', 'Tibialis'])
+  const back = suitsDay(plan[0])!
+  expect(back(exercise('butterfly-swim')!), 'cardio on a lifting day').toBe(false)
+  const saturday = suitsDay(plan.find((d) => d.day === 6)!)!
+  expect(['windshield-wipers', 'treadmill-run', 'barbell-squat'].map((id) => saturday(exercise(id)!))).toEqual([true, true, false])
+})
+
+test('goes by the lifts of a day with another name, and by nothing on an empty one', () => {
+  expect(suited(renameDay(plan, 2, 'Monster day'), 2)).toEqual(['Chest', 'Triceps'])
+  expect(suited(addDay(plan, 4, 'Monster day'), 4)).toBeUndefined()
+  expect(suited(addDay(plan, 4, 'Arms'), 4)).toEqual(['Biceps', 'Forearms', 'Triceps'])
+  expect(suited(addDay(plan, 4, 'Full body'), 4)).toBeUndefined()
 })

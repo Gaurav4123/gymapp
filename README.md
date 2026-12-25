@@ -23,7 +23,7 @@ Open it once from the Home Screen while you are online and wait for "Saved. Work
 
 ## Make the plan yours
 
-Open a workout and tap **Change this workout**. You can swap, add, remove and reorder exercises, change sets, reps and rest, rename the day, train on a rest day or rest on a training day. "Go back to the starting plan" brings the original back.
+Open a workout and tap **Change this workout**. You can swap, add, remove and reorder exercises, change sets, reps and rest, rename the day, train on a rest day or rest on a training day. When you add an exercise, you first see those that suit the day, and all of them with one tap. "Go back to the starting plan" brings the original back.
 
 On days with two versions, you change the week that is on the screen. The other week stays as it is.
 

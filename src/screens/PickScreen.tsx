@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { exercise, library, muscles } from '../data'
-import { addExercise, swapExercise, type Workout } from '../plan/plan'
+import { addExercise, suitsDay, swapExercise, type Workout } from '../plan/plan'
 import { planStore, usePlan } from '../plan/store'
 
 /** Choose from all exercises, to add one or to put one in place of `swap`. */
@@ -8,7 +8,10 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
   const plan = usePlan()
   const old = swap ? exercise(swap) : undefined
   const [words, setWords] = useState('')
-  const [muscle, setMuscle] = useState(old?.muscles[0].name ?? '')
+  const suits = suitsDay(plan.find((d) => d.day === workout.day)!)
+  // A muscle, 'day' for what suits this day, or '' for everything.
+  const start = old?.muscles[0].name ?? (suits ? 'day' : '')
+  const [muscle, setMuscle] = useState(start)
   const [count, setCount] = useState(40)
   const used = new Set(workout.exercises.map((t) => t.id))
   const wanted = words.toLowerCase().split(/[\s-]+/)
@@ -18,9 +21,13 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
     return wanted.every((w) => spaced.includes(w) || joined.includes(w))
   }
   const named = library.filter((e) => !used.has(e.id) && fits(e.name))
-  const found = named.filter((e) => !muscle || e.muscles[0].name === muscle)
+  const found = named.filter((e) => !muscle || (muscle === 'day' ? suits?.(e) : e.muscles[0].name === muscle))
   const { date, day, turn } = workout
 
+  const show = (next: string) => {
+    setMuscle(next)
+    setCount(40)
+  }
   const pick = (id: string) => {
     planStore.set(swap ? swapExercise(plan, day, turn, swap, id) : addExercise(plan, day, turn, id))
     location.replace(after === 'exercise' ? `#/${date}/${id}` : `#/${date}/edit`)
@@ -40,16 +47,21 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
           setCount(40)
         }} /></label>
         <label>Muscle
-          <select value={muscle} onChange={(e) => {
-            setMuscle(e.target.value)
-            setCount(40)
-          }}>
+          <select value={muscle} onChange={(e) => show(e.target.value)}>
+            {suits && <option value="day">For this day</option>}
             <option value="">All</option>
             {muscles.map((m) => <option key={m}>{m}</option>)}
           </select>
         </label>
       </div>
-      <p role="status">{found.length === 1 ? '1 exercise' : `${found.length} exercises`}{named.length === 0 && '. Try fewer words.'}</p>
+      <div className="found">
+        <p role="status">{found.length === 1 ? '1 exercise' : `${found.length} exercises`}{named.length === 0 && '. Try fewer words.'}</p>
+        {found.length < named.length ? (
+          <button className="link" onClick={() => show('')}>Show all {named.length}</button>
+        ) : (
+          !muscle && start && <button className="link" onClick={() => show(start)}>{start === 'day' ? 'Only for this day' : `Only ${start}`}</button>
+        )}
+      </div>
       <ul className="rows">
         {found.slice(0, count).map((e) => (
           <li key={e.id}>
@@ -63,9 +75,6 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
           </li>
         ))}
       </ul>
-      {found.length < named.length && words.trim() && (
-        <div className="more"><button className="link" onClick={() => setMuscle('')}>Search all muscles ({named.length})</button></div>
-      )}
       {found.length > count && <div className="more"><button className="link" onClick={() => setCount(count + 80)}>Show more</button></div>}
     </div>
   )
