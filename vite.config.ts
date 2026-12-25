@@ -12,7 +12,7 @@ function offline(): Plugin {
     apply: 'build',
     configResolved: (config) => void (out = resolve(config.root, config.build.outDir)),
     closeBundle() {
-      const files = globSync('**/*', { cwd: out }).filter((f) => f !== 'sw.js' && !f.startsWith('.') && statSync(join(out, f)).isFile()).sort()
+      const files = globSync('**/*', { cwd: out }).filter((f) => f !== 'sw.js' && f !== 'social.png' && !f.startsWith('.') && statSync(join(out, f)).isFile()).sort()
       const list = Object.fromEntries(files.map((f) => [f, createHash('sha256').update(readFileSync(join(out, f))).digest('hex').slice(0, 12)]))
       const plan = new Set(JSON.parse(readFileSync('src/data/core.json', 'utf8')))
       const core = files.filter((f) => plan.has(f) || !/^(posters|data\/(clips|rigs|equipment))\//.test(f))

@@ -6,7 +6,7 @@ A free gym app for your phone. It shows the workout of each day, every exercise 
 
 **Your data stays on your device.** What you log is never sent anywhere. Everyone who uses the app has only their own data, on their own phone. [More about your data](#your-data)
 
-<img src="docs/screens.webp" alt="The workout of a day, the strength charts, an exercise in 3D, and changing a workout" width="100%">
+<img src="public/social.png" alt="Ironbook with an exercise in 3D, the strength charts and the workout of a day" width="100%">
 
 ## Features
 
@@ -100,6 +100,6 @@ After a change to the starting plan, `npm run sync-data -- <checkout of talktofi
 
 ## Credits
 
-3D exercises and player: [TalktoFit](https://github.com/cihataykas/talktofit-3d-exercises) (MIT), with machines from gym3d (MIT). Windshield wipers are made from TalktoFit files by [scripts/wipers.mjs](scripts/wipers.mjs). Their licences are in [public/data](public/data) and [src/player](src/player). The rest is under the [MIT licence](LICENSE).
+3D exercises and player: [TalktoFit](https://github.com/cihataykas/talktofit-3d-exercises) (MIT) by [@cihataykas](https://x.com/cihataykas), with machines from [gym3d](https://github.com/devteamdrew/gym3d) (MIT) by [@drewdevteam](https://x.com/drewdevteam). Windshield wipers are made from TalktoFit files by [scripts/wipers.mjs](scripts/wipers.mjs). Their licences are in [public/data](public/data) and [src/player](src/player). The rest is under the [MIT licence](LICENSE).
 
 This app gives general training information, not medical advice. Stop if something hurts.
