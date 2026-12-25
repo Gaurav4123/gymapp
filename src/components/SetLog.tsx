@@ -84,7 +84,7 @@ export function SetLog({ target, date }: { target: Target; date: string }) {
       {all.length > 0 && (
         <>
           <h2 className="history">History</h2>
-          {all.length > 1 && <Chart id={id} unit={unit} {...progress(log, id)} />}
+          <Chart id={id} unit={unit} {...progress(log, id)} />
           <ul className="sessions">
             {all.map((s) => (
               <li key={s.day}>

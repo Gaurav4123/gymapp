@@ -11,12 +11,33 @@ const set = (next: State) => {
 }
 const possible = import.meta.env.PROD && 'serviceWorker' in navigator
 
+let updated = false
+let watching = false
+
+/** After an update the open page is still the old one, until it is loaded again. */
+function watchForUpdates(registration: ServiceWorkerRegistration) {
+  let had = Boolean(navigator.serviceWorker.controller)
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (had) {
+      updated = true
+      for (const tell of listeners) tell()
+    }
+    had = true
+  })
+  // An app on the Home Screen can stay open for days, so look again when it comes back.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') registration.update().catch(() => {})
+  })
+}
+
 /** Done when the starting plan is saved and the service worker looks after this page. */
 let ready: Promise<void> | undefined
 
 /** Saves the app on the phone. Browsers allow this on https and localhost only. */
 async function install() {
   const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+  if (!watching) watchForUpdates(registration)
+  watching = true
   const worker = registration.installing ?? registration.waiting
   if (!registration.active && worker) {
     await new Promise<void>((done, fail) => {
@@ -70,6 +91,12 @@ export async function keepOffline(ids: string[]) {
     if (mine === latest) set('failed')
   }
 }
+
+export const useUpdated = () =>
+  useSyncExternalStore((tell) => {
+    listeners.add(tell)
+    return () => listeners.delete(tell)
+  }, () => updated)
 
 export const useOffline = () =>
   useSyncExternalStore((tell) => {

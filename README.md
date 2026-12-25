@@ -1,19 +1,53 @@
-# GYMApp
+<img src="docs/logo.svg" alt="" width="96">
+
+# Ironbook
 
 A free gym app for your phone. It shows the workout of each day, every exercise in 3D, and keeps track of your sets and protein. It works without internet, and there is no account.
 
 **Your data stays on your device.** What you log is never sent anywhere. Everyone who uses the app has only their own data, on their own phone. [More about your data](#your-data)
 
-<img src="docs/screens.webp" alt="The workout of a day, the calendar, an exercise in 3D, and changing a workout" width="100%">
+<img src="docs/screens.webp" alt="The workout of a day, the strength charts, an exercise in 3D, and changing a workout" width="100%">
 
-## What it does
+## Features
 
-- **Workout of any date.** The starting plan is back and biceps, chest and triceps, shoulders and forearms, legs, and a day for obliques and cardio. On the double days the focus changes every Monday, for example a back week and then a biceps week.
-- **681 exercises in 3D.** Turn the model, slow it down, see which muscles work and what the common mistakes look like.
-- **Strength charts.** A line for each exercise, from your own log.
-- **Set log.** Weight, reps, rest timer, your last sessions and new bests.
-- **Calendar.** What you did on a date, and what is planned.
-- **Protein tracker.** The goal is 2 g for each kg of body weight, and you can change it. Your own foods and meals are kept, to add with one tap.
+**Workouts**
+- A weekly plan: back and biceps, chest and triceps, shoulders and forearms, legs, and a day for obliques and cardio.
+- On the double days the focus changes every Monday by itself, for example a back week and then a biceps week.
+- The workout of any date, past or future.
+- Sets, reps and rest for every exercise, in the order to do them.
+
+**Exercises in 3D**
+- 681 exercises. Turn, zoom, pause and slow down the model.
+- See the right form next to the common mistakes.
+- See which muscles work, and tap one to show only that muscle.
+- Set-up steps and cues for every exercise in the starting plan.
+
+**Your own plan**
+- Swap, add, remove and reorder exercises, and change sets, reps, seconds or minutes, and rest.
+- Search all exercises, or see only those that suit the day or a muscle.
+- Rename a day, train on a rest day, or make a training day a rest day.
+- Undo, and one tap back to the starting plan.
+
+**Set log**
+- Weight and reps for every set, filled in from last time.
+- A rest timer that starts when you save a set.
+- The history of each exercise, with total reps and total weight lifted.
+
+**Progress**
+- A calendar with the days you trained and the days that are planned.
+- What you did on any date, with new bests marked.
+- Charts for every exercise, under Progress and on the exercise itself: the heaviest weight on each date, or the most reps without weight.
+
+**Protein**
+- A daily goal of 2 g for each kg of body weight, or your own number.
+- Common foods to add with one tap, and your own foods and meals, which you can change and remove.
+- The last 7 days next to your goal. Add something you forgot to an earlier day.
+
+**The app itself**
+- Works without internet, on the Home Screen of iPhone and Android.
+- Free, with no account, ads or tracking.
+- Backup to a file, restore on any phone, and a reminder every weekend.
+- Tells you when a new version is ready.
 
 ## Put it on your phone
 
@@ -45,6 +79,10 @@ You need only a GitHub account.
 After a few minutes the app is at `https://<your username>.github.io/<name of the fork>/`. If your GitHub account has its own domain, it uses that domain. **Sync fork** gets later updates and publishes them.
 
 To give your copy another starting plan, edit [src/data/plan.json](src/data/plan.json). Exercise ids are in [src/data/catalog.json](src/data/catalog.json), and set-up steps and cues are in [src/data/guides.json](src/data/guides.json). The tests in [src/plan/plan.test.ts](src/plan/plan.test.ts) describe the original plan and run before publishing, so change them too.
+
+## Suggest a change
+
+Ideas, bug reports and code are welcome. Open an [issue](https://github.com/Gaurav4123/gymapp/issues), or send a pull request from your own fork. [CONTRIBUTING.md](CONTRIBUTING.md) shows how.
 
 ## Work on the code
 

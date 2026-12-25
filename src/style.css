@@ -368,3 +368,5 @@ h1, h2 { line-height: 1.05; text-wrap: balance; }
 .calendar .dates { margin-block: .75rem; }
 .calendar [data-trained][aria-pressed='true'] { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--ink); }
 @media (prefers-reduced-motion: reduce) { .choose .turn, .round-back { transition: none; } }
+
+.update { inset-block: calc(env(safe-area-inset-top) + .5rem) auto; }

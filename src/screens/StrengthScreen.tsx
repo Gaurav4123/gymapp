@@ -17,23 +17,23 @@ export function StrengthScreen() {
   return (
     <div className="progress tabbed" data-plate="blue">
       <ProgressTabs at="strength" />
-      <h1>Strength</h1>
-      <p>{all.length ? 'Tap an exercise to see its line.' : 'Log a set on any exercise, and it shows up here.'}</p>
+      <h1>Strength charts</h1>
+      <p>{all.length ? 'Tap an exercise to see its line.' : 'No sets yet. Open an exercise, enter the weight and reps, and tap Save set. Its chart then shows up here.'}</p>
       <ul className="strength">
-        {all.map((id) => {
+        {all.map((id, i) => {
           const unit = units.get(id) ?? newTarget(id).unit
           const { measure, points } = progress(log, id)
           const [from, to] = [points[0].value, points.at(-1)!.value]
           const word = measure === 'weight' ? 'kg' : unit
           return (
             <li key={id}>
-              <details>
+              <details open={i === 0}>
                 <summary>
                   <b>{nameOf(id)}</b>
                   <span>{points.length > 1 ? `${from} → ${to} ${word}` : `${to} ${word}`}</span>
-                  <small>{points.length > 1 ? `${points.length} dates` : 'Log it on one more day to see a line'}</small>
+                  <small>{points.length > 1 ? `${points.length} dates` : 'Your line starts on the second date'}</small>
                 </summary>
-                {points.length > 1 && <Chart id={id} points={points} measure={measure} unit={unit} />}
+                <Chart id={id} points={points} measure={measure} unit={unit} />
                 <details className="table">
                   <summary>All dates</summary>
                   <ul>{sessions(log, id).map((s) => <li key={s.day}><b>{longDate(s.day)}</b><span>{describeSets(s.sets, unit)}</span></li>)}</ul>

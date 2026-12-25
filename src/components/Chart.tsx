@@ -32,7 +32,7 @@ export function Chart({ id, points, measure, unit }: { id: string; points: Point
   const p = points[at]
 
   return (
-    <div className="chart" role="group" aria-label={`${title}, ${points.length} dates. Use the arrow keys to read them.`} tabIndex={0} onKeyDown={(event) => {
+    <div className="chart" role="group" aria-label={`${title}, ${points.length} ${points.length === 1 ? 'date' : 'dates'}. Use the arrow keys to read them.`} tabIndex={0} onKeyDown={(event) => {
       const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
       if (!by) return
       event.preventDefault()
@@ -47,7 +47,7 @@ export function Chart({ id, points, measure, unit }: { id: string; points: Point
           </g>
         ))}
         <text x={left} y={H - 6}>{short(points[0].day)}</text>
-        <text x={W - right + 4} y={H - 6} textAnchor="end">{short(points.at(-1)!.day)}</text>
+        {points.length > 1 && <text x={W - right + 4} y={H - 6} textAnchor="end">{short(points.at(-1)!.day)}</text>}
         {picked !== null && <path className="cross" d={`M${x(at)} ${top}V${H - bottom}`} />}
         <path className="curve" d={points.map((q, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(q.value).toFixed(1)}`).join('')} />
         {points.map((q, i) => (i === at || points.length <= 16) && <circle key={q.day} cx={x(i)} cy={y(q.value)} r={i === at ? 6 : 4} />)}

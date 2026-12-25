@@ -10,8 +10,9 @@ const saved = () => reminderStore.set({ ...reminderStore.get(), saved: dayKey() 
 
 /** Opens the share sheet of the phone, or downloads the file where there is none. */
 export async function saveBackup() {
+  // The app was called GYMApp first. Backups and saved data keep that name, so that old ones still work.
   const text = JSON.stringify({ app: 'gymapp', lifts: liftStore.get(), protein: proteinStore.get(), plan: planStore.get() })
-  const file = new File([text], `gymapp-backup-${dayKey()}.json`, { type: 'application/json' })
+  const file = new File([text], `ironbook-backup-${dayKey()}.json`, { type: 'application/json' })
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] })

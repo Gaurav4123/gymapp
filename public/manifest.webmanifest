@@ -1,6 +1,6 @@
 {
-  "name": "GYMApp",
-  "short_name": "GYMApp",
+  "name": "Ironbook",
+  "short_name": "Ironbook",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",

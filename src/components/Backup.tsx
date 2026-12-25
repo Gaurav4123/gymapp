@@ -19,7 +19,7 @@ export function Backup() {
             await restoreBackup(file)
             setMessage('Backup restored.')
           } catch {
-            setMessage('That is not a GYMApp backup.')
+            setMessage('That is not an Ironbook backup.')
           }
           input.value = ''
         }} />
