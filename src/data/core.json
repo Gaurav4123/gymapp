@@ -40,6 +40,7 @@
  "data/clips/seated-leg-curl-male.bin",
  "data/clips/standing-calf-raise-machine-male.bin",
  "data/clips/straight-arm-lat-pulldown-male.bin",
+ "data/clips/windshield-wipers-male.bin",
  "data/equipment/bar-empty.bin",
  "data/equipment/bar-empty.json",
  "data/equipment/bar-heavy.bin",
@@ -118,6 +119,8 @@
  "data/equipment/set-7e5bc201b1b3.json",
  "data/equipment/set-83746d3c37a0.bin",
  "data/equipment/set-83746d3c37a0.json",
+ "data/equipment/set-87d626315a3a.bin",
+ "data/equipment/set-87d626315a3a.json",
  "data/equipment/set-8b38d9c629a6.bin",
  "data/equipment/set-8b38d9c629a6.json",
  "data/equipment/set-8f9407e1cbea.bin",
@@ -184,5 +187,6 @@
  "posters/reverse-grip-barbell-curl.webp",
  "posters/seated-leg-curl.webp",
  "posters/standing-calf-raise-machine.webp",
- "posters/straight-arm-lat-pulldown.webp"
+ "posters/straight-arm-lat-pulldown.webp",
+ "posters/windshield-wipers.webp"
 ]

@@ -489,5 +489,18 @@
    "Pull yourself back up with the opposite side of your waist.",
    "Do not lean forward or back. Finish one side, then do the other."
   ]
+ },
+ "windshield-wipers": {
+  "setup": [
+   "Lie on your back with your arms out to the sides, palms down.",
+   "Raise your legs until they point straight up.",
+   "Too hard? Bend your knees to 90 degrees."
+  ],
+  "cues": [
+   "Lower both legs slowly to one side, only as far as you control.",
+   "Keep both shoulders on the floor.",
+   "Pull the legs back up with your waist, then go to the other side.",
+   "Left and right together are one rep."
+  ]
  }
 }

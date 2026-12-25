@@ -114,3 +114,8 @@ test('reads back a saved plan and uses none when it is damaged', () => {
   strange[0].weeks[0].exercises[0].id = 'not-in-the-library'
   expect(ids(parsePlan(JSON.stringify(strange))!, '2026-12-21')).toEqual(ids(plan, '2026-12-21')!.slice(1))
 })
+
+test('has windshield wipers on the obliques day, and wrist and reverse curls every shoulder week', () => {
+  expect(ids(plan, '2026-12-26')).toContain('windshield-wipers')
+  for (const date of ['2026-12-23', '2026-12-30']) expect(ids(plan, date)).toEqual(expect.arrayContaining(['barbell-wrist-curl', 'reverse-grip-barbell-curl']))
+})

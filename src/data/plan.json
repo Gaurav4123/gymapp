@@ -525,6 +525,14 @@
       "unit": "reps"
      },
      {
+      "id": "windshield-wipers",
+      "sets": 3,
+      "min": 6,
+      "max": 12,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
       "id": "dumbbell-russian-twist",
       "sets": 3,
       "min": 16,

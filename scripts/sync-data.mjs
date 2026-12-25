@@ -3,6 +3,7 @@
 //   npm run sync-data -- /path/to/talktofit-3d-exercises
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { wipers } from './wipers.mjs'
 
 const repo = process.argv[2]
 if (!repo) {
@@ -15,14 +16,15 @@ const to = join(root, 'public/data')
 
 const plan = JSON.parse(readFileSync(join(root, 'src/data/plan.json'), 'utf8'))
 const planned = new Set(plan.flatMap((day) => day.weeks.flatMap((w) => w.exercises.map((e) => e.id))))
-const catalog = JSON.parse(readFileSync(join(from, 'catalog.json'), 'utf8'))
+const own = wipers(from)
+const catalog = [...JSON.parse(readFileSync(join(from, 'catalog.json'), 'utf8')), own.entry]
 for (const id of planned) if (!catalog.some((e) => e.id === id)) throw new Error(`"${id}" is not in the 3D library`)
 
 const files = new Set(['skins/male.jpg', 'equipment/gym3d-LICENSE.txt'])
 // The files of the starting plan. The app saves these for offline use at once, the others when they are picked.
 const core = new Set(planned.size ? [...planned].map((id) => `posters/${id}.webp`) : [])
 for (const { id } of catalog) {
-  const bytes = readFileSync(join(from, `clips/${id}-male.bin`))
+  const bytes = id === own.entry.id ? own.bytes : readFileSync(join(from, `clips/${id}-male.bin`))
   const header = JSON.parse(bytes.subarray(8, bytes.readUInt32LE(4)).toString('utf8'))
   const gear = [header.prop, header.stationary, ...(header.pieces ?? []).map((p) => p[0]), ...(header.rigid ?? [])]
   const needs = [`clips/${id}-male.bin`]
@@ -37,7 +39,8 @@ rmSync(to, { recursive: true, force: true })
 let size = 0
 for (const file of files) {
   mkdirSync(join(to, file, '..'), { recursive: true })
-  cpSync(join(from, file), join(to, file))
+  if (file === `clips/${own.entry.id}-male.bin`) writeFileSync(join(to, file), own.bytes)
+  else cpSync(join(from, file), join(to, file))
   size += readFileSync(join(to, file)).length
 }
 cpSync(join(resolve(repo), 'LICENSE'), join(to, 'LICENSE.txt'))

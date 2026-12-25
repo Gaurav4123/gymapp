@@ -1,4 +1,4 @@
-# Publishes the app on GitHub Pages in a fork. See "Put up your own copy" in the README.
+# Publishes the app on GitHub Pages, also in a fork. See "Put up your own copy" in the README.
 name: Publish the app
 on:
   push:
@@ -11,7 +11,8 @@ permissions:
 concurrency: pages
 jobs:
   publish:
-    if: github.event.repository.fork
+    # The first home of the app, where GitHub adds another domain to the address.
+    if: github.repository != 'Gaurav24958/gymapp'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

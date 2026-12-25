@@ -7,14 +7,14 @@ A free gym app for your phone. It shows the workout of each day, every exercise 
 ## What it does
 
 - **Workout of any date.** The starting plan is back and biceps, chest and triceps, shoulders and forearms, legs, and a day for obliques and cardio. On the double days the focus changes every Monday, for example a back week and then a biceps week.
-- **680 exercises in 3D.** Turn the model, slow it down, see which muscles work and what the common mistakes look like.
+- **681 exercises in 3D.** Turn the model, slow it down, see which muscles work and what the common mistakes look like.
 - **Set log.** Weight, reps, rest timer, your last sessions and new bests.
 - **Calendar.** What you did on a date, and what is planned.
 - **Protein tracker.** The goal is 2 g for each kg of body weight, and you can change it.
 
 ## Put it on your phone
 
-Open the address of the app in the phone's browser.
+Open **https://gaurav4123.github.io/gymapp/** in the phone's browser.
 
 - **iPhone:** in Safari, tap Share, then Add to Home Screen.
 - **Android:** in Chrome, open the menu, then Add to Home screen.
@@ -59,6 +59,6 @@ After a change to the starting plan, `npm run sync-data -- <checkout of talktofi
 
 ## Credits
 
-3D exercises and player: [TalktoFit](https://github.com/cihataykas/talktofit-3d-exercises) (MIT), with machines from gym3d (MIT). Their licences are in [public/data](public/data) and [src/player](src/player). The rest is under the [MIT licence](LICENSE).
+3D exercises and player: [TalktoFit](https://github.com/cihataykas/talktofit-3d-exercises) (MIT), with machines from gym3d (MIT). Windshield wipers are made from TalktoFit files by [scripts/wipers.mjs](scripts/wipers.mjs). Their licences are in [public/data](public/data) and [src/player](src/player). The rest is under the [MIT licence](LICENSE).
 
 This app gives general training information, not medical advice. Stop if something hurts.
