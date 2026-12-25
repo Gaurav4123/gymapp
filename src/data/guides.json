@@ -82,18 +82,6 @@
    "Come up slowly until you feel your abs stretch."
   ]
  },
- "cable-pallof-press": {
-  "setup": [
-   "Set the cable at chest height and stand side on to it.",
-   "Hold the handle at your chest with both hands.",
-   "Step out until the cable pulls you sideways."
-  ],
-  "cues": [
-   "Press straight out and hold for a second.",
-   "Do not let your body turn towards the cable.",
-   "Bring it back slowly, then do the other side."
-  ]
- },
  "chin-ups": {
   "setup": [
    "Hang with your palms facing you, hands shoulder width apart.",
@@ -488,6 +476,18 @@
    "Turn your ribs to one side, then the other.",
    "Follow the dumbbell with your chest, not only your arms.",
    "Count each side as one rep."
+  ]
+ },
+ "dumbbell-side-bend": {
+  "setup": [
+   "Stand tall and hold one dumbbell at your side.",
+   "Put your other hand on your waist or behind your head.",
+   "Keep your feet hip width apart."
+  ],
+  "cues": [
+   "Bend straight to the side, towards the dumbbell.",
+   "Pull yourself back up with the opposite side of your waist.",
+   "Do not lean forward or back. Finish one side, then do the other."
   ]
  }
 }

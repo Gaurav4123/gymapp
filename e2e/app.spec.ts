@@ -6,7 +6,7 @@ import { serve } from './server'
 let site: Awaited<ReturnType<typeof serve>>
 let errors: string[]
 /** A Monday in a back week. */
-const monday = new Date(2026, 11, 28, 10)
+const monday = new Date(2026, 11, 21, 10)
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setSystemTime(monday)
@@ -18,6 +18,9 @@ test.afterEach(async () => {
   await site.stop()
   expect(errors).toEqual([])
 })
+
+/** The date of a day of the plan, in the first or the second week. */
+const dateOf = (day: number, turn = 0) => new Date(Date.UTC(2026, 11, 20 + day + 7 * turn)).toISOString().slice(0, 10)
 
 const modelReady = (page: Page) => expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeEnabled()
 
@@ -38,15 +41,15 @@ test('every tap shows its page without a refresh', async ({ page }) => {
   await page.locator('.bar a').tap()
   await page.getByRole('link', { name: 'Protein' }).tap()
   await expect(page.getByRole('heading', { name: 'Set your protein goal' })).toBeVisible()
-  await page.getByRole('link', { name: 'Workout' }).tap()
+  await page.getByRole('link', { name: 'Workout', exact: true }).tap()
   await expect(page.locator('.hero h1')).toBeVisible()
 })
 
 for (const day of plan) {
-  for (const { focus, exercises } of day.weeks as { focus?: string; exercises: { id: string }[] }[]) {
+  for (const [turn, { focus, exercises }] of (day.weeks as { focus?: string; exercises: { id: string }[] }[]).entries()) {
     test(`${day.title}${focus ? `, ${focus} week` : ''}: every exercise and mistake plays`, async ({ page }) => {
-      await page.goto(`${site.url}#/day/${day.day}`)
-      if (focus) await page.getByRole('button', { name: `${focus} week` }).tap()
+      await page.goto(`${site.url}#/${dateOf(day.day, turn)}`)
+      if (focus) await expect(page.locator('.hero')).toContainText(`${focus} week`)
       await page.locator('.dock .go').tap()
       for (const [i, { id }] of exercises.entries()) {
         const { name, mistakes } = catalog.find((e) => e.id === id)!
@@ -63,19 +66,140 @@ for (const day of plan) {
   }
 }
 
-test('changes from back week to biceps week by itself, or by hand', async ({ page }) => {
-  await page.goto(`${site.url}#/day/1`)
-  await expect(page.getByRole('button', { name: 'Back week' })).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByText('6 lifts, 19 sets')).toBeVisible()
-  await expect(page.locator('.hero')).toContainText('28 December')
-  await page.clock.setSystemTime(new Date(2027, 0, 4, 10))
-  await page.reload()
-  await expect(page.getByRole('button', { name: 'Biceps week' })).toHaveAttribute('aria-pressed', 'true')
+test('shows the workout of any date and changes the focus every week by itself', async ({ page }) => {
+  await page.goto(site.url)
+  await expect(page.locator('.hero')).toContainText('Today, Monday 21 December')
+  await expect(page.locator('.hero')).toContainText('Back week: 6 lifts, 19 sets')
+  await expect(page.locator('.lifts')).toContainText('Dumbbell Side Bend')
+  await expect(page.getByRole('button', { name: /week/i })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Week after' }).tap()
+  await expect(page.locator('.hero')).toContainText('Monday 28 December')
+  await expect(page.locator('.hero')).toContainText('Biceps week')
   await expect(page.locator('.lifts')).toContainText('Preacher Curl')
-  await page.getByRole('button', { name: 'Back week' }).tap()
+  await page.getByRole('link', { name: 'Friday 1 January 2027, Legs' }).tap()
+  await expect(page.locator('.lifts')).toContainText('Barbell Squat')
+  await page.getByRole('link', { name: 'Thursday 31 December, Rest' }).tap()
+  await expect(page.getByRole('heading', { name: 'Rest day' })).toBeVisible()
+  await page.getByRole('link', { name: 'Next up, Friday 1 January 2027' }).tap()
+  await expect(page.locator('.lifts')).toContainText('Barbell Squat')
+  await page.getByRole('link', { name: 'Workout', exact: true }).tap()
+  await expect(page.locator('.hero')).toContainText('Today, Monday 21 December')
+  // An address from an older version still opens the app.
+  await page.goto(`${site.url}#/day/3`)
+  await expect(page.locator('.hero')).toContainText('Today, Monday 21 December')
+})
+
+test('shows the exercises of a future date in the calendar', async ({ page }) => {
+  await page.goto(`${site.url}#/progress`)
+  await page.getByRole('button', { name: 'Tuesday 29 December, Chest + Triceps' }).tap()
+  await expect(page.locator('.lifts li')).toHaveCount(8)
+  await expect(page.locator('.lifts')).toContainText('Skullcrusher')
+  const [picture, name] = await Promise.all(['img', 'b'].map((part) => page.locator('.lifts li').first().locator(part).boundingBox()))
+  expect(name!.x, 'name is next to the picture').toBeGreaterThan(picture!.x + picture!.width)
+  await page.locator('.lifts a').first().tap()
+  await expect(page.getByLabel('Exercise 1 of 8')).toBeVisible()
+  await expect(page.getByText('Sets are saved under today')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: 'Tuesday 29 December' })).toBeVisible()
+  await page.getByRole('button', { name: 'Next month' }).tap()
+  await expect(page.getByRole('heading', { name: 'January 2027', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Friday 8 January 2027, Legs' }).tap()
+  await expect(page.locator('.lifts')).toContainText('Barbell Squat')
+  await page.getByRole('button', { name: 'Sunday 10 January 2027' }).tap()
+  await expect(page.getByText('Rest day.')).toBeVisible()
+})
+
+test('is light on a phone in dark mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto(site.url)
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor + getComputedStyle(document.documentElement).backgroundColor)).toContain('rgb(230, 234, 237)')
+})
+
+test('lets you change a workout, undo it and go back to the starting plan', async ({ page }) => {
+  await page.goto(site.url)
+  await page.getByRole('link', { name: 'Change this workout' }).tap()
+  const rows = page.locator('.rows > li')
+  await expect(rows).toHaveCount(8)
+  await expect(page.getByText('You are changing the back week')).toBeVisible()
+  // Swap
+  await rows.nth(0).locator('summary').tap()
+  await rows.nth(0).getByRole('link', { name: 'Swap' }).tap()
+  await expect(page.getByLabel('Muscle')).toHaveValue('Lats')
+  await page.getByLabel('Search').fill('assisted pull')
+  await page.getByRole('button', { name: /^Machine Assisted Pull Up/ }).tap()
+  await expect(rows.nth(0)).toContainText('Machine Assisted Pull Up')
+  // Sets, order and removing
+  await rows.nth(0).locator('summary').tap()
+  await rows.nth(0).getByRole('button', { name: 'Sets: more' }).tap()
+  await expect(rows.nth(0).locator('.amount')).toHaveText(/^5 ×/)
+  await rows.nth(0).getByRole('button', { name: 'Move down' }).tap()
+  await expect(rows.nth(1)).toContainText('Machine Assisted Pull Up')
+  await rows.nth(1).getByRole('button', { name: 'Remove' }).tap()
+  await expect(rows).toHaveCount(7)
+  await expect(page.locator('.toast')).toHaveCSS('color', 'rgb(230, 234, 237)')
+  await page.getByRole('button', { name: 'Undo' }).tap()
+  await expect(rows).toHaveCount(8)
+  // Add
+  await page.getByRole('link', { name: 'Add an exercise' }).tap()
+  await page.getByLabel('Muscle').selectOption('Traps')
+  await page.getByRole('button', { name: /^Barbell Shrug/ }).first().tap()
+  await expect(rows).toHaveCount(9)
+  await page.getByLabel('Name').fill('Pull day')
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Back week' })).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.lifts')).not.toContainText('Preacher Curl')
+  await expect(rows).toHaveCount(9)
+  await page.getByRole('link', { name: 'Back to the workout' }).tap()
+  await expect(page.getByRole('heading', { name: 'Pull day' })).toBeVisible()
+  await expect(page.locator('.lifts')).toContainText('Machine Assisted Pull Up')
+  // The other week keeps its own exercises.
+  await page.getByRole('link', { name: 'Week after' }).tap()
+  await expect(page.locator('.lifts li')).toHaveCount(8)
+  await expect(page.locator('.lifts')).toContainText('Chin Ups')
+  await page.getByRole('link', { name: 'Change this workout' }).tap()
+  await page.getByRole('button', { name: 'Go back to the starting plan' }).tap()
+  await expect(page.getByLabel('Name')).toHaveValue('Back + Biceps')
+  await page.goto(`${site.url}#/2026-12-21`)
+  await expect(page.locator('.lifts')).not.toContainText('Machine Assisted Pull Up')
+})
+
+test('lets you train on a rest day and rest on a training day', async ({ page }) => {
+  await page.goto(`${site.url}#/2026-12-24`)
+  await page.getByRole('link', { name: 'Add a workout' }).tap()
+  await page.getByLabel('Name').fill('Arms')
+  await page.getByRole('button', { name: 'Add workout' }).tap()
+  await page.getByRole('link', { name: 'Add an exercise' }).tap()
+  await expect(page.getByText('680 exercises')).toBeVisible()
+  await page.getByLabel('Search').fill('zottman')
+  await page.locator('.rows button').first().tap()
+  await page.getByRole('link', { name: 'Back to the workout' }).tap()
+  await expect(page.locator('.lifts li')).toHaveCount(1)
+  await page.goto(`${site.url}#/2026-12-31`)
+  await expect(page.getByRole('heading', { name: 'Arms' })).toBeVisible()
+  await page.goto(`${site.url}#/2026-12-25/edit`)
+  await page.getByRole('button', { name: 'Make Friday a rest day' }).tap()
+  await page.getByRole('link', { name: 'Back to the workout' }).tap()
+  await expect(page.getByRole('heading', { name: 'Rest day' })).toBeVisible()
+})
+
+test('swaps from the exercise screen and plays the new one without internet', async ({ page }) => {
+  await page.goto(site.url)
+  const saved = page.getByText('Saved. Works without internet.')
+  await expect(saved).toBeVisible({ timeout: 25_000 })
+  await page.goto(`${site.url}#/2026-12-21/lat-pulldown`)
+  await page.getByRole('link', { name: 'Swap for another exercise' }).tap()
+  await page.getByLabel('Search').fill('tbar row')
+  await page.getByRole('button', { name: 'Search all muscles' }).tap()
+  await page.locator('.rows button').first().tap()
+  await expect(page.getByLabel('Exercise 3 of 8')).toBeVisible()
+  const name = await page.getByRole('heading', { level: 1 }).textContent()
+  expect(name).not.toBe('Lat Pulldown')
+  await modelReady(page)
+  await page.locator('.bar a').tap()
+  await expect(saved).toBeVisible()
+  await site.stop()
+  await page.reload()
+  await page.locator('.lifts a', { hasText: name! }).tap()
+  await modelReady(page)
+  await expect(page.getByText('Watch the model at 0.5×')).toBeVisible()
 })
 
 test('shows progress on a calendar and what was done on a date', async ({ page }) => {
@@ -88,16 +212,16 @@ test('shows progress on a calendar and what was done on a date', async ({ page }
   await page.getByRole('link', { name: 'Progress' }).tap()
   await expect(page.getByRole('heading', { name: 'December 2026' })).toBeVisible()
   await expect(page.getByText('1 workout, 2 sets')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Monday 21 December' })).toBeVisible()
+  await page.getByRole('button', { name: 'Tuesday 8 December' }).tap()
   await expect(page.getByText('Nothing logged on this date.')).toBeVisible()
   await page.getByRole('button', { name: 'Monday 7 December, trained' }).tap()
-  await expect(page.locator('.did')).toContainText('Lat Pulldown')
-  await expect(page.locator('.did')).toContainText('55 kg × 10, 10')
-  await expect(page.locator('.did')).toContainText('New best')
+  await expect(page.locator('.did').first()).toContainText('Lat Pulldown')
+  await expect(page.locator('.did').first()).toContainText('55 kg × 10, 10')
+  await expect(page.locator('.did').first()).toContainText('New best')
   await page.getByRole('button', { name: 'Previous month' }).tap()
   await expect(page.getByRole('heading', { name: 'November 2026' })).toBeVisible()
   await expect(page.getByText('1 workout, 1 set', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Next month' }).tap()
-  await expect(page.getByRole('button', { name: 'Next month' })).toBeDisabled()
 })
 
 test('works with no internet after the first visit', async ({ page }) => {
@@ -108,7 +232,7 @@ test('works with no internet after the first visit', async ({ page }) => {
   await page.locator('.week a').nth(4).tap()
   await page.locator('.lifts a').last().tap()
   await modelReady(page)
-  await page.goto(`${site.url}#/day/1`)
+  await page.goto(`${site.url}#/2026-12-21`)
   await page.locator('.lifts a').first().tap()
   await modelReady(page)
   await page.goto(`${site.url}#/protein`)
@@ -120,7 +244,7 @@ test('works with no internet after the first visit', async ({ page }) => {
 })
 
 test('logs sets for an exercise and keeps them with their date', async ({ page }) => {
-  await page.goto(`${site.url}#/day/1/dumbbell-incline-curl`)
+  await page.goto(`${site.url}#/2026-12-21/dumbbell-incline-curl`)
   const save = page.getByRole('button', { name: 'Save set 1' })
   await expect(save).toBeDisabled()
   await expect(save).toBeInViewport({ ratio: 1 })
@@ -147,7 +271,7 @@ test('logs sets for an exercise and keeps them with their date', async ({ page }
 test('shows earlier sessions and starts from the last weight', async ({ page }) => {
   await page.goto(site.url)
   await page.evaluate(() => localStorage.setItem('gymapp:lifts:v1', JSON.stringify({ sets: [10, 9, 8].map((reps, i) => ({ id: `a${i}`, day: '2026-01-05', exercise: 'barbell-squat', weight: 60, reps })) })))
-  await page.goto(`${site.url}?x#/day/5/barbell-squat`)
+  await page.goto(`${site.url}?x#/2026-12-25/barbell-squat`)
   await expect(page.locator('.sessions').getByText('60 kg × 10, 9, 8')).toBeVisible()
   await expect(page.locator('.sessions').getByText('3 sets, 27 reps')).toBeVisible()
   await expect(page.getByText(/5 Jan/)).toBeVisible()
@@ -155,29 +279,33 @@ test('shows earlier sessions and starts from the last weight', async ({ page }) 
 })
 
 test('logs body weight exercises and cardio without a weight', async ({ page }) => {
-  await page.goto(`${site.url}#/day/1/pull-ups`)
+  await page.goto(`${site.url}#/2026-12-21/pull-ups`)
   await page.getByRole('button', { name: 'Save set 1' }).tap()
   await expect(page.getByRole('heading', { name: 'Today, 1 set, 5 reps' })).toBeVisible()
-  await page.goto(`${site.url}#/day/2/incline-treadmill-walk`)
+  await page.goto(`${site.url}#/2026-12-22/incline-treadmill-walk`)
   await expect(page.getByLabel(/Weight/)).toHaveCount(0)
   await page.getByRole('button', { name: 'Save cardio' }).tap()
   await expect(page.locator('.sessions').getByText('15 min', { exact: true })).toBeVisible()
 })
 
 test('brings everything back from a backup file', async ({ page, browser }) => {
-  await page.goto(`${site.url}#/day/1/pull-ups`)
+  await page.goto(`${site.url}#/2026-12-21/pull-ups`)
   await page.getByRole('button', { name: 'Save set 1' }).tap()
-  await page.locator('.bar a').tap()
+  await page.goto(`${site.url}#/2026-12-22/edit`)
+  await page.getByLabel('Name').fill('Push')
+  await page.goto(`${site.url}#/2026-12-21`)
   // Without a share sheet the file is downloaded.
   await page.evaluate(() => Object.defineProperty(navigator, 'canShare', { value: undefined }))
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a backup' }).tap()])
   const file = await download.path()
   const other = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage()
   await other.clock.setSystemTime(monday)
-  await other.goto(`${site.url}#/day/1`)
+  await other.goto(`${site.url}#/2026-12-21`)
   await other.getByLabel('Restore a backup').setInputFiles(file)
   await expect(other.getByText('Backup restored.')).toBeVisible()
   await expect(other.locator('.lifts li', { hasText: 'Pull Ups' })).toContainText('1 of 4 sets done')
+  await other.goto(`${site.url}#/2026-12-22`)
+  await expect(other.getByRole('heading', { name: 'Push' })).toBeVisible()
   await other.getByLabel('Restore a backup').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('nope') })
   await expect(other.getByText('That is not a GYMApp backup.')).toBeVisible()
 })

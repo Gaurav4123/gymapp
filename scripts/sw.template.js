@@ -1,6 +1,8 @@
 // Saves every file of the app on the phone, so that it works without internet.
-// The build fills in FILES: path -> hash. Only changed files are downloaded again.
+// The build fills in FILES: path -> hash. CORE is saved at once, the other exercises when they are first used.
+// Only changed files are downloaded again.
 const FILES = __FILES__
+const CORE = __CORE__
 const CACHE = 'gymapp'
 const base = new URL('./', self.location).href
 const keyOf = (path) => `${base}${path}?v=${FILES[path]}`
@@ -10,7 +12,7 @@ self.addEventListener('install', (event) => {
     (async () => {
       const cache = await caches.open(CACHE)
       const have = new Set((await cache.keys()).map((r) => r.url))
-      const missing = Object.keys(FILES).filter((path) => !have.has(new URL(keyOf(path)).href))
+      const missing = CORE.filter((path) => !have.has(new URL(keyOf(path)).href))
       const next = async () => {
         for (let path = missing.pop(); path !== undefined; path = missing.pop()) {
           const response = await fetch(base + path, { cache: 'no-cache' })
@@ -44,7 +46,12 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches
       .open(CACHE)
-      .then((cache) => cache.match(keyOf(path)))
-      .then((saved) => saved ?? fetch(request)),
+      .then(async (cache) => {
+        const saved = await cache.match(keyOf(path))
+        if (saved) return saved
+        const response = await fetch(request)
+        if (response.ok) event.waitUntil(cache.put(keyOf(path), response.clone()).catch(() => {}))
+        return response
+      }),
   )
 })

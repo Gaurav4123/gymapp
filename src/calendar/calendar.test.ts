@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import type { LiftSet } from '../lifts/lifts'
+import { defaultPlan as plan } from '../plan/plan'
 import { monthDays, newBests, onDate, plates, weekDates } from './calendar'
 
 let n = 0
@@ -14,11 +15,11 @@ test('lays out a month in weeks that start on Monday', () => {
 
 test('gives each trained date the colour of the workout most sets belong to', () => {
   const log = { sets: [set('2027-01-04', 'pull-ups', 0), set('2027-01-04', 'lat-pulldown', 50), set('2027-01-04', 'barbell-squat', 60), set('2027-01-08', 'barbell-squat', 60)] }
-  expect([...plates(log)]).toEqual([['2027-01-04', 'blue'], ['2027-01-08', 'yellow']])
+  expect([...plates(log, plan)]).toEqual([['2027-01-04', 'blue'], ['2027-01-08', 'yellow']])
 })
 
 test('still marks a date with an exercise that has left the plan', () => {
-  expect(plates({ sets: [set('2027-01-04', 'dumbbell-decline-bench-press', 20)] }).get('2027-01-04')).toBe('steel')
+  expect(plates({ sets: [set('2027-01-04', 'dumbbell-decline-bench-press', 20)] }, plan).get('2027-01-04')).toBe('steel')
 })
 
 test('lists the exercises of one date in the order they were done', () => {
@@ -40,5 +41,5 @@ test('gives Monday to Sunday around a date, across a year', () => {
 test('uses the colour of the weekday when an exercise is in two workouts', () => {
   // Side planks are in the Wednesday and the Saturday workout.
   const log = { sets: [set('2027-01-06', 'elbow-side-plank', 0), set('2027-01-09', 'elbow-side-plank', 0)] }
-  expect([...plates(log).values()]).toEqual(['green', 'ink'])
+  expect([...plates(log, plan).values()]).toEqual(['green', 'ink'])
 })

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { describeSets, empty, type LiftSet, merge, parse, sessions, suggest } from './lifts'
+import { describeSets, empty, type LiftSet, merge, needsWeight, parse, perDumbbell, sessions, suggest } from './lifts'
 
 let n = 0
 const set = (day: string, weight: number, reps: number, exercise = 'curl'): LiftSet => ({ id: `s${++n}`, day, exercise, weight, reps })
@@ -44,4 +44,14 @@ test('reads back what it saved and drops damaged sets', () => {
   expect(parse(JSON.stringify(log))).toEqual(log)
   expect(parse('{oops')).toEqual(empty)
   expect(parse(JSON.stringify({ sets: [null, { id: 'x' }, { ...log.sets[0], reps: -1 }, log.sets[0]] }))).toEqual(log)
+})
+
+test('asks for a weight only when there is something to load', () => {
+  for (const id of ['barbell-squat', 'lat-pulldown', 'bayesian-curl', 'seated-leg-curl', 'standing-calf-raise-machine', 'dumbbell-side-bend']) expect(needsWeight(id), id).toBe(true)
+  for (const id of ['pull-ups', 'chin-ups', 'parallel-bar-dips', 'elbow-side-plank', 'dumbbell-russian-twist', 'machine-assisted-pull-up', 'crunches']) expect(needsWeight(id), id).toBe(false)
+})
+
+test('knows when the weight is for each of two dumbbells', () => {
+  for (const id of ['dumbbell-bench-press', 'dumbbell-incline-curl']) expect(perDumbbell(id), id).toBe(true)
+  for (const id of ['dumbbell-side-bend', 'dumbbell-suitcase-carry', 'dumbbell-goblet-squat', 'barbell-curl']) expect(perDumbbell(id), id).toBe(false)
 })

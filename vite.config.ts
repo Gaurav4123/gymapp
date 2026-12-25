@@ -12,9 +12,11 @@ function offline(): Plugin {
     apply: 'build',
     configResolved: (config) => void (out = resolve(config.root, config.build.outDir)),
     closeBundle() {
-      const files = globSync('**/*', { cwd: out }).filter((f) => f !== 'sw.js' && statSync(join(out, f)).isFile()).sort()
+      const files = globSync('**/*', { cwd: out }).filter((f) => f !== 'sw.js' && !f.startsWith('.') && statSync(join(out, f)).isFile()).sort()
       const list = Object.fromEntries(files.map((f) => [f, createHash('sha256').update(readFileSync(join(out, f))).digest('hex').slice(0, 12)]))
-      writeFileSync(join(out, 'sw.js'), readFileSync('scripts/sw.template.js', 'utf8').replace('__FILES__', () => JSON.stringify(list)))
+      const plan = new Set(JSON.parse(readFileSync('src/data/core.json', 'utf8')))
+      const core = files.filter((f) => plan.has(f) || !/^(posters|data\/(clips|rigs|equipment))\//.test(f))
+      writeFileSync(join(out, 'sw.js'), readFileSync('scripts/sw.template.js', 'utf8').replace('__FILES__', () => JSON.stringify(list)).replace('__CORE__', () => JSON.stringify(core)))
     },
   }
 }
@@ -23,5 +25,5 @@ export default defineConfig({
   // Relative addresses, so the build also works in a subfolder of a site.
   base: './',
   plugins: [react(), offline()],
-  build: { chunkSizeWarningLimit: 900 },
+  build: { chunkSizeWarningLimit: 1500 },
 })

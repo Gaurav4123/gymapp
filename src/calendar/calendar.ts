@@ -1,5 +1,5 @@
-import { week } from '../data'
 import type { LiftLog, LiftSet } from '../lifts/lifts'
+import type { PlannedDay } from '../plan/plan'
 import { dateOf, dayKey } from '../protein/protein'
 
 /** The dates of a month, with null for the empty places before the 1st. Weeks start on Monday. */
@@ -17,18 +17,18 @@ export function weekDates(day: string) {
 }
 
 /** The workout of that weekday goes first, because some exercises are in more than one. */
-function plateOf({ exercise, day }: LiftSet) {
-  const found = week.filter((d) => d.weeks.some((w) => w.exercises.some((e) => e.id === exercise)))
+function plateOf({ exercise, day }: LiftSet, plan: PlannedDay[]) {
+  const found = plan.filter((d) => d.weeks.some((w) => w.exercises.some((e) => e.id === exercise)))
   const weekday = dateOf(day).getDay() || 7
   return (found.find((d) => d.day === weekday) ?? found[0])?.plate ?? 'steel'
 }
 
 /** Each trained date with the colour of the workout that most of its sets belong to. */
-export function plates(log: LiftLog) {
+export function plates(log: LiftLog, plan: PlannedDay[]) {
   const counts = new Map<string, Map<string, number>>()
   for (const s of log.sets) {
     const day = counts.get(s.day) ?? new Map<string, number>()
-    const plate = plateOf(s)
+    const plate = plateOf(s, plan)
     counts.set(s.day, day.set(plate, (day.get(plate) ?? 0) + 1))
   }
   return new Map([...counts].map(([day, all]) => [day, [...all].sort((a, b) => b[1] - a[1])[0][0]]))
@@ -51,4 +51,11 @@ export function newBests(log: LiftLog, day: string) {
       })
       .map((e) => e.exercise),
   )
+}
+
+/** The date a number of days later, or earlier. */
+export function shiftDate(day: string, by: number) {
+  const date = dateOf(day)
+  date.setDate(date.getDate() + by)
+  return dayKey(date)
 }

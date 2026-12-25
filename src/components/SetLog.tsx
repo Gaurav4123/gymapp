@@ -1,14 +1,13 @@
 import { type FormEvent, useEffect, useState } from 'react'
-import type { Target } from '../data'
-import { describeSets, type LiftSet, needsWeight, type Session, sessions, setsOn, suggest } from '../lifts/lifts'
+import type { Target } from '../plan/plan'
+import { describeSets, type LiftSet, needsWeight, perDumbbell, type Session, sessions, setsOn, suggest } from '../lifts/lifts'
 import { liftStore } from '../lifts/store'
 import { dateOf, dayKey } from '../protein/protein'
 
 const number = (text: string) => Number(text.trim().replace(',', '.'))
 const names: Record<string, [label: string, step: number]> = { reps: ['Reps', 1], sec: ['Seconds', 5], min: ['Minutes', 1] }
-const perDumbbell = (id: string) => id.includes('dumbbell') && !['dumbbell-suitcase-carry', 'dumbbell-russian-twist'].includes(id)
 
-export function SetLog({ target }: { target: Target }) {
+export function SetLog({ target, date }: { target: Target; date: string }) {
   const { id, unit } = target
   const log = liftStore.useValue()
   const failed = liftStore.useFailed()
@@ -76,6 +75,7 @@ export function SetLog({ target }: { target: Target }) {
         <Stepper label={label} value={reps} onChange={setReps} step={step} least={1} less={`Fewer ${label.toLowerCase()}`} more={`More ${label.toLowerCase()}`} />
         <button className="go" disabled={!valid}>{cardio ? 'Save cardio' : `Save set ${done.length + 1}`}</button>
       </form>
+      {date !== today && <p className="which">Sets are saved under today, {day(today)}.</p>}
       {failed && <p className="warning" role="alert">This could not be saved on your phone. Turn off Private Browsing, or free up some space.</p>}
       {restUntil > 0 && <Rest key={restUntil} until={restUntil} onDone={() => setRestUntil(0)} />}
 

@@ -1,37 +1,44 @@
 import { useState } from 'react'
 import { monthDays, newBests, onDate, plates } from '../calendar/calendar'
+import { Lifts } from '../components/Lifts'
 import { TabBar } from '../components/TabBar'
-import { dayNames, exercise, week } from '../data'
+import { dayNames, exercise } from '../data'
+import { longDate } from '../dates'
 import { describeSets } from '../lifts/lifts'
 import { liftStore } from '../lifts/store'
+import { newTarget, workoutOn } from '../plan/plan'
+import { usePlan } from '../plan/store'
 import { dateOf, dayKey, total } from '../protein/protein'
 import { proteinStore } from '../protein/store'
 
-const long = (day: string) => dateOf(day).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
-const targets = week.flatMap((d) => d.weeks.flatMap((w) => w.exercises))
-/** An exercise that has left the plan still has its id. */
+/** An exercise that has left the library still has its id. */
 const nameOf = (id: string) => exercise(id)?.name ?? id.replaceAll('-', ' ').replace(/^./, (c) => c.toUpperCase())
 
-export function ProgressScreen() {
+export function ProgressScreen({ picked, today }: { picked: string; today: string }) {
   const log = liftStore.useValue()
   const protein = proteinStore.useValue()
-  const today = dayKey()
-  const [picked, setPicked] = useState(today)
-  const [month, setMonth] = useState(today.slice(0, 7))
+  const plan = usePlan()
+  const [month, setMonth] = useState(picked.slice(0, 7))
 
   const [year, number] = month.split('-').map(Number)
-  const colours = plates(log)
+  const colours = plates(log, plan)
   const trained = [...colours.keys()].filter((d) => d.startsWith(month)).length
   const sets = log.sets.filter((s) => s.day.startsWith(month)).length
+  // Replacing keeps the back button useful: it does not walk through every date.
+  const pick = (day: string) => location.replace(`#/progress/${day}`)
   const move = (by: number) => {
     const next = dayKey(new Date(year, number - 1 + by, 1)).slice(0, 7)
     setMonth(next)
-    setPicked(next === today.slice(0, 7) ? today : `${next}-01`)
+    pick(next === today.slice(0, 7) ? today : `${next}-01`)
   }
   const did = onDate(log, picked)
   const bests = newBests(log, picked)
   const grams = total(protein, picked)
+  const workout = workoutOn(plan, picked)
+  const units = new Map(plan.flatMap((d) => d.weeks.flatMap((w) => w.exercises.map((t) => [t.id, t.unit] as const))))
+  const past = picked < today
+  const showPlan = !past || did.length === 0
 
   return (
     <div className="progress tabbed">
@@ -40,42 +47,45 @@ export function ProgressScreen() {
         <button aria-label="Previous month" onClick={() => move(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <button aria-label="Next month" disabled={month >= today.slice(0, 7)} onClick={() => move(1)}>
+        <button aria-label="Next month" onClick={() => move(1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>
       </header>
-      <p>{trained ? `${plural(trained, 'workout')}, ${plural(sets, 'set')}` : 'No workouts logged this month.'}</p>
+      <p>{trained ? `${plural(trained, 'workout')}, ${plural(sets, 'set')}` : month > today.slice(0, 7) ? 'Tap a date to see its workout.' : 'No workouts logged this month.'}</p>
 
       <div className="dates">
         {dayNames.map((name) => <span key={name} aria-hidden="true">{name.slice(0, 3)}</span>)}
-        {monthDays(year, number).map((day, i) =>
-          day ? (
+        {monthDays(year, number).map((day, i) => {
+          if (!day) return <span key={i} />
+          const done = colours.get(day)
+          const planned = day >= today ? workoutOn(plan, day) : undefined
+          return (
             <button
               key={day}
-              data-plate={colours.get(day)}
+              data-plate={done ?? planned?.plate}
+              data-trained={done && ''}
+              data-planned={!done && planned ? '' : undefined}
               className={day === today ? 'now' : undefined}
-              disabled={day > today}
               aria-pressed={day === picked}
-              aria-label={`${long(day)}${colours.has(day) ? ', trained' : ''}`}
-              onClick={() => setPicked(day)}
+              aria-label={`${longDate(day)}${done ? ', trained' : planned ? `, ${planned.title}` : ''}`}
+              onClick={() => pick(day)}
             >
               {Number(day.slice(8))}
             </button>
-          ) : (
-            <span key={i} />
-          ),
-        )}
+          )
+        })}
       </div>
 
       <section className="did" aria-live="polite">
-        <h2>{long(picked)}</h2>
-        {did.length === 0 && <p>Nothing logged on this date.</p>}
+        <h2>{longDate(picked)}</h2>
+        {past && did.length === 0 && <p>Nothing logged on this date.</p>}
+        {!past && !workout && <p>Rest day.</p>}
         <ul>
           {did.map((e) => (
             <li key={e.exercise}>
               <b>{nameOf(e.exercise)}</b>
               {bests.has(e.exercise) && <em>New best</em>}
-              <span>{describeSets(e.sets, targets.find((t) => t.id === e.exercise)?.unit ?? 'reps')}</span>
+              <span>{describeSets(e.sets, units.get(e.exercise) ?? newTarget(e.exercise).unit)}</span>
             </li>
           ))}
           {grams > 0 && (
@@ -87,6 +97,13 @@ export function ProgressScreen() {
           )}
         </ul>
       </section>
+      {workout && showPlan && (
+        <section className="planned">
+          <h2>{workout.title}</h2>
+          <p>{workout.focus ? `${workout.focus} week. ` : ''}{past ? 'This was planned.' : 'Tap an exercise to open it.'}</p>
+          <Lifts workout={workout} />
+        </section>
+      )}
       <TabBar at="progress" />
     </div>
   )

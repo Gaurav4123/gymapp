@@ -23,9 +23,12 @@ export interface Session {
 
 export const empty: LiftLog = { sets: [] }
 
-const bodyWeight = new Set(['pull-ups', 'chin-ups', 'parallel-bar-dips', 'hanging-leg-raise', 'bicycle-crunches', 'reverse-crunch', 'elbow-side-plank', 'dumbbell-russian-twist'])
-/** Without extra weight these still count. */
-export const needsWeight = (exercise: string) => !bodyWeight.has(exercise)
+const loaded = /barbell|dumbbell|cable|machine|kettlebell|lever|smith|ez-bar|trap-bar|landmine|hammer-strength|pulldown|bayesian|leg-press|leg-curl|leg-extension|preacher|plate|sled|weighted|t-bar/
+/** Without extra weight the others still count. */
+export const needsWeight = (exercise: string) => loaded.test(exercise) && !/assisted|russian-twist|straight-leg|stability|slider|towel|body-?weight/.test(exercise)
+
+/** The weight is for each hand, unless the exercise uses one dumbbell. */
+export const perDumbbell = (exercise: string) => exercise.includes('dumbbell') && !/suitcase|russian|goblet|side-bend|pullover|overhead-tricep|sumo|situp|crunch|windmill/.test(exercise)
 
 export const setsOn = (log: LiftLog, exercise: string, day: string) => log.sets.filter((s) => s.exercise === exercise && s.day === day)
 

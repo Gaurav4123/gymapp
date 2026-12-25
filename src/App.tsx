@@ -1,12 +1,23 @@
 import { useEffect, useState } from 'react'
-import { exercise, today, workout, workoutWith } from './data'
-import { useTurn } from './focus'
+import { keepOffline } from './offline'
+import { workoutOn } from './plan/plan'
+import { usePlan } from './plan/store'
+import { dayKey } from './protein/protein'
 import { DayScreen } from './screens/DayScreen'
+import { EditScreen } from './screens/EditScreen'
 import { ExerciseScreen } from './screens/ExerciseScreen'
+import { PickScreen } from './screens/PickScreen'
 import { ProgressScreen } from './screens/ProgressScreen'
 import { ProteinScreen } from './screens/ProteinScreen'
 
-/** Addresses: #/day/1, #/day/1/lat-pulldown, #/progress and #/protein */
+/**
+ * Addresses:
+ *   #/2026-12-25                      the workout of a date
+ *   #/2026-12-25/barbell-squat        one exercise
+ *   #/2026-12-25/swap/barbell-squat   another exercise in its place
+ *   #/2026-12-25/edit                 change the workout, also /edit/<exercise> and /add
+ *   #/progress/2026-12-25, #/protein
+ */
 function useRoute() {
   const [hash, setHash] = useState(location.hash)
   useEffect(() => {
@@ -14,37 +25,45 @@ function useRoute() {
     addEventListener('hashchange', change)
     return () => removeEventListener('hashchange', change)
   }, [])
-  const [page, day, id] = hash.replace(/^#\//, '').split('/')
-  return { page, day: Number(day), id }
+  return hash.replace(/^#\/?/, '').split('/')
 }
 
 /** The app can stay open overnight, so look at the date again when it comes back. */
 function useToday() {
-  const [day, setDay] = useState(today)
+  const [day, setDay] = useState(() => dayKey())
   useEffect(() => {
-    const check = () => setDay(today())
+    const check = () => setDay(dayKey())
     document.addEventListener('visibilitychange', check)
     return () => document.removeEventListener('visibilitychange', check)
   }, [])
   return day
 }
 
+const isDate = (text?: string) => /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(text ?? '')
+
 export function App() {
-  const route = useRoute()
-  const now = useToday()
-  const day = route.day >= 1 && route.day <= 7 ? route.day : now
-  const turn = useTurn()
-  const plan = workoutWith(day, route.id, turn) ?? workout(day, turn)
-  const at = plan?.exercises.findIndex((e) => e.id === route.id) ?? -1
+  const [page, second, third] = useRoute()
+  const today = useToday()
+  const plan = usePlan()
+  const progress = page === 'progress'
+  const date = isDate(page) ? page : today
+  const place = progress ? page : `${page}/${second}/${third}`
 
   useEffect(() => {
     // Braces matter: newer browsers return a promise here, and React would call it as a clean-up and crash.
     scrollTo(0, 0)
-  }, [route.page, day, route.id])
+  }, [place])
+  useEffect(() => void keepOffline(plan.flatMap((d) => d.weeks.flatMap((w) => w.exercises.map((e) => e.id)))), [plan])
 
-  if (route.page === 'protein') return <ProteinScreen />
-  if (route.page === 'progress') return <ProgressScreen />
+  if (page === 'protein') return <ProteinScreen />
+  if (progress) return <ProgressScreen picked={isDate(second) ? second : today} today={today} />
 
-  if (plan && at >= 0 && exercise(route.id)) return <ExerciseScreen key={route.id} plan={plan} at={at} />
-  return <DayScreen day={day} now={now} plan={plan} />
+  const workout = workoutOn(plan, date)
+  const has = (id?: string) => workout?.exercises.some((e) => e.id === id)
+  if (second === 'edit' && !third) return <EditScreen key={date} date={date} />
+  if (workout && second === 'add') return <PickScreen workout={workout} after="plan" />
+  if (workout && second === 'edit' && has(third)) return <PickScreen workout={workout} swap={third} after="plan" />
+  if (workout && second === 'swap' && has(third)) return <PickScreen workout={workout} swap={third} after="exercise" />
+  if (workout && has(second)) return <ExerciseScreen key={`${date}/${second}`} plan={workout} at={workout.exercises.findIndex((e) => e.id === second)} />
+  return <DayScreen date={date} today={today} />
 }

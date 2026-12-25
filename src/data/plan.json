@@ -61,17 +61,15 @@
       "min": 10,
       "max": 15,
       "rest": 60,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      },
      {
-      "id": "cable-pallof-press",
+      "id": "dumbbell-side-bend",
       "sets": 3,
-      "min": 10,
-      "max": 12,
+      "min": 12,
+      "max": 15,
       "rest": 45,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      }
     ]
    },
@@ -132,17 +130,15 @@
       "min": 10,
       "max": 15,
       "rest": 60,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      },
      {
-      "id": "cable-pallof-press",
+      "id": "dumbbell-side-bend",
       "sets": 3,
-      "min": 10,
-      "max": 12,
+      "min": 12,
+      "max": 15,
       "rest": 45,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      }
     ]
    }
@@ -210,8 +206,7 @@
       "min": 15,
       "max": 20,
       "rest": 45,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      },
      {
       "id": "incline-treadmill-walk",
@@ -219,8 +214,7 @@
       "min": 15,
       "max": 20,
       "rest": 0,
-      "unit": "min",
-      "finisher": true
+      "unit": "min"
      }
     ]
    },
@@ -281,8 +275,7 @@
       "min": 15,
       "max": 20,
       "rest": 45,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      },
      {
       "id": "incline-treadmill-walk",
@@ -290,8 +283,7 @@
       "min": 15,
       "max": 20,
       "rest": 0,
-      "unit": "min",
-      "finisher": true
+      "unit": "min"
      }
     ]
    }
@@ -359,8 +351,7 @@
       "min": 8,
       "max": 15,
       "rest": 75,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      },
      {
       "id": "dumbbell-suitcase-carry",
@@ -368,8 +359,7 @@
       "min": 30,
       "max": 45,
       "rest": 60,
-      "unit": "sec",
-      "finisher": true
+      "unit": "sec"
      }
     ]
    },
@@ -430,8 +420,7 @@
       "min": 12,
       "max": 20,
       "rest": 45,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      },
      {
       "id": "elbow-side-plank",
@@ -439,8 +428,7 @@
       "min": 20,
       "max": 40,
       "rest": 45,
-      "unit": "sec",
-      "finisher": true
+      "unit": "sec"
      }
     ]
    }
@@ -499,8 +487,7 @@
       "min": 12,
       "max": 20,
       "rest": 45,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      },
      {
       "id": "cable-wood-chopper",
@@ -508,8 +495,7 @@
       "min": 12,
       "max": 15,
       "rest": 45,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      }
     ]
    }
@@ -528,8 +514,7 @@
       "min": 20,
       "max": 40,
       "rest": 45,
-      "unit": "sec",
-      "finisher": true
+      "unit": "sec"
      },
      {
       "id": "cable-standing-low-to-high-wood-chopper",
@@ -537,8 +522,7 @@
       "min": 12,
       "max": 15,
       "rest": 45,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      },
      {
       "id": "dumbbell-russian-twist",
@@ -546,8 +530,7 @@
       "min": 16,
       "max": 20,
       "rest": 45,
-      "unit": "reps",
-      "finisher": true
+      "unit": "reps"
      },
      {
       "id": "incline-treadmill-walk",
@@ -555,8 +538,7 @@
       "min": 20,
       "max": 30,
       "rest": 0,
-      "unit": "min",
-      "finisher": true
+      "unit": "min"
      }
     ]
    }
