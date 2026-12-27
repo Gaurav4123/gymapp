@@ -28,7 +28,7 @@ export const empty: Log = { goal: null, weight: null, entries: [], foods: [], ru
 export const foods: Food[] = [
   { name: 'Whey protein', portion: '1 scoop, 30 g', grams: 24 },
   { name: 'Eggs', portion: '2 large', grams: 12 },
-  { name: 'Chicken breast', portion: '100 g cooked', grams: 31 },
+  { name: 'Chicken', portion: '100 g cooked breast', grams: 31 },
   { name: 'Fish', portion: '100 g cooked', grams: 22 },
   { name: 'Paneer', portion: '100 g', grams: 18 },
   { name: 'Greek yogurt', portion: '170 g', grams: 17 },
@@ -107,7 +107,7 @@ export function parse(text: string | null): Log {
     const good = entries.filter((e) => typeof e?.id === 'string' && typeof e.day === 'string' && typeof e.name === 'string' && positive(e.grams))
     const own = Array.isArray(saved?.foods)
       ? saved.foods.filter((f) => typeof f?.name === 'string' && f.name.trim() !== '' && positive(f.grams) && (f.portion === undefined || typeof f.portion === 'string'))
-      : recentFoods({ ...empty, entries: good }, foods.map((f) => f.name))
+      : recentFoods({ ...empty, entries: good }, [...foods.map((f) => f.name), 'Chicken breast']) // Chicken had this name before.
     return { goal, weight, rule: 2, entries: good, foods: own }
   } catch {
     return empty
