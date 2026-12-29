@@ -78,7 +78,7 @@
     "exercises": [
      {
       "id": "chin-ups",
-      "sets": 3,
+      "sets": 4,
       "min": 5,
       "max": 10,
       "rest": 150,
@@ -86,7 +86,7 @@
      },
      {
       "id": "chest-supported-dumbbell-row",
-      "sets": 3,
+      "sets": 5,
       "min": 8,
       "max": 12,
       "rest": 90,
@@ -94,7 +94,7 @@
      },
      {
       "id": "dumbbell-incline-curl",
-      "sets": 4,
+      "sets": 3,
       "min": 8,
       "max": 12,
       "rest": 75,
@@ -102,7 +102,7 @@
      },
      {
       "id": "ez-bar-preacher-curl",
-      "sets": 3,
+      "sets": 2,
       "min": 8,
       "max": 12,
       "rest": 75,
@@ -110,7 +110,7 @@
      },
      {
       "id": "bayesian-curl",
-      "sets": 3,
+      "sets": 2,
       "min": 10,
       "max": 15,
       "rest": 60,
@@ -118,7 +118,7 @@
      },
      {
       "id": "dumbbell-hammer-curl",
-      "sets": 3,
+      "sets": 2,
       "min": 10,
       "max": 12,
       "rest": 60,
@@ -223,7 +223,7 @@
     "exercises": [
      {
       "id": "dumbbell-incline-bench-press",
-      "sets": 3,
+      "sets": 5,
       "min": 8,
       "max": 12,
       "rest": 120,
@@ -231,7 +231,7 @@
      },
      {
       "id": "dumbbell-bench-press",
-      "sets": 3,
+      "sets": 4,
       "min": 8,
       "max": 12,
       "rest": 120,
@@ -239,7 +239,7 @@
      },
      {
       "id": "cable-rope-overhead-tricep-extension",
-      "sets": 4,
+      "sets": 2,
       "min": 10,
       "max": 15,
       "rest": 75,
@@ -247,7 +247,7 @@
      },
      {
       "id": "ez-bar-skullcrusher",
-      "sets": 3,
+      "sets": 2,
       "min": 8,
       "max": 12,
       "rest": 75,
@@ -255,7 +255,7 @@
      },
      {
       "id": "cable-rope-pushdown",
-      "sets": 3,
+      "sets": 2,
       "min": 10,
       "max": 15,
       "rest": 60,
@@ -263,7 +263,7 @@
      },
      {
       "id": "cable-single-arm-rope-pushdown",
-      "sets": 3,
+      "sets": 2,
       "min": 12,
       "max": 15,
       "rest": 45,
@@ -376,6 +376,14 @@
      },
      {
       "id": "cable-low-single-arm-lateral-raise",
+      "sets": 4,
+      "min": 12,
+      "max": 15,
+      "rest": 60,
+      "unit": "reps"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
       "sets": 3,
       "min": 12,
       "max": 15,
@@ -384,7 +392,7 @@
      },
      {
       "id": "reverse-grip-barbell-curl",
-      "sets": 4,
+      "sets": 3,
       "min": 8,
       "max": 12,
       "rest": 75,
@@ -392,7 +400,7 @@
      },
      {
       "id": "barbell-wrist-curl",
-      "sets": 3,
+      "sets": 2,
       "min": 12,
       "max": 15,
       "rest": 60,
@@ -400,7 +408,7 @@
      },
      {
       "id": "dumbbell-wrist-extension",
-      "sets": 3,
+      "sets": 2,
       "min": 12,
       "max": 15,
       "rest": 60,
@@ -408,7 +416,7 @@
      },
      {
       "id": "dumbbell-farmer-carry",
-      "sets": 3,
+      "sets": 2,
       "min": 30,
       "max": 45,
       "rest": 90,

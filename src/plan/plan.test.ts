@@ -23,10 +23,32 @@ test.each([
   ['2026-12-21', ['Lats', 'Upper Back'], ['Biceps']],
   ['2026-12-22', ['Chest'], ['Triceps']],
   ['2026-12-23', ['Front Delts', 'Side Delts', 'Rear Delts'], ['Forearms']],
-])('does 4 + 2 lifts on %s and 2 + 4 a week later', (date, first, second) => {
+])('does 4 + 2 lifts on %s and 4 for the arms a week later', (date, first, second) => {
   const later = `2026-12-${Number(date.slice(8)) + 7}`
   expect([lifts(date, first), lifts(date, second)]).toEqual([4, 2])
-  expect([lifts(later, first), lifts(later, second)]).toEqual([2, 4])
+  // Rear delts have a lift of their own in both weeks.
+  expect([lifts(later, first), lifts(later, second)]).toEqual([first.includes('Rear Delts') ? 3 : 2, 4])
+})
+
+const direct = (date: string, muscles: string[]) =>
+  workoutOn(plan, date)!.exercises.filter((e) => muscles.includes(exercise(e.id)!.muscles[0].name)).reduce((n, e) => n + e.sets, 0)
+
+test.each([
+  ['2026-12-28', ['Lats', 'Upper Back'], ['Biceps'], 49],
+  ['2026-12-29', ['Chest'], ['Triceps'], 63],
+  ['2026-12-30', ['Front Delts', 'Side Delts', 'Rear Delts'], ['Forearms'], 46],
+])('gives the big muscle and the arms about 10 direct sets on %s, in the same time as before', (date, big, arms, before) => {
+  for (const muscles of [big, arms]) {
+    expect(direct(date, muscles)).toBeGreaterThanOrEqual(8)
+    expect(direct(date, muscles)).toBeLessThanOrEqual(10)
+  }
+  // About 40 seconds for a set of reps, then the rest.
+  const seconds = workoutOn(plan, date)!.exercises.reduce((n, e) => n + e.sets * ((e.unit === 'reps' ? 40 : e.unit === 'sec' ? e.max : 60 * e.max) + e.rest), 0)
+  expect(Math.round(seconds / 60)).toBeLessThanOrEqual(before)
+})
+
+test('trains the rear delts with flys in both shoulder weeks', () => {
+  for (const date of ['2026-12-23', '2026-12-30']) expect(ids(plan, date)).toContain('dumbbell-rear-delt-fly')
 })
 
 test('knows the workout of any date and has none on rest days', () => {

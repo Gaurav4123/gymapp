@@ -17,6 +17,7 @@ import { StrengthScreen } from './screens/StrengthScreen'
  *   #/2026-12-25/barbell-squat        one exercise
  *   #/2026-12-25/swap/barbell-squat   another exercise in its place
  *   #/2026-12-25/edit                 change the workout, also /edit/<exercise> and /add
+ *   #/2026-12-25/add/barbell-squat    a look at an exercise before it is added, also after /swap/… and /edit/…
  *   #/progress/2026-12-25, #/progress/strength, #/protein
  */
 function useRoute() {
@@ -46,13 +47,14 @@ let calendar = ''
 const isDate = (text?: string) => /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(text ?? '')
 
 export function App() {
-  const [page, second, third] = useRoute()
+  const [page, second, third, fourth] = useRoute()
   const today = useToday()
   const plan = usePlan()
   const progress = page === 'progress'
   const date = isDate(page) ? page : today
   const strength = progress && second === 'strength'
-  const place = progress ? `${page}/${strength}` : `${page}/${second}/${third}`
+  // The list of exercises keeps its own place while you look at one of them.
+  const place = progress ? `${page}/${strength}` : `${page}/${second}/${second === 'add' ? '' : third}`
 
   useEffect(() => {
     // Braces matter: newer browsers return a promise here, and React would call it as a clean-up and crash.
@@ -68,9 +70,9 @@ export function App() {
   const workout = workoutOn(plan, date)
   const has = (id?: string) => workout?.exercises.some((e) => e.id === id)
   if (second === 'edit' && !third) return <EditScreen key={date} date={date} />
-  if (workout && second === 'add') return <PickScreen workout={workout} after="plan" />
-  if (workout && second === 'edit' && has(third)) return <PickScreen workout={workout} swap={third} after="plan" />
-  if (workout && second === 'swap' && has(third)) return <PickScreen workout={workout} swap={third} after="exercise" />
+  if (workout && second === 'add') return <PickScreen workout={workout} preview={third} after="plan" />
+  if (workout && second === 'edit' && has(third)) return <PickScreen workout={workout} swap={third} preview={fourth} after="plan" />
+  if (workout && second === 'swap' && has(third)) return <PickScreen workout={workout} swap={third} preview={fourth} after="exercise" />
   if (workout && has(second)) return <ExerciseScreen key={`${date}/${second}`} plan={workout} at={workout.exercises.findIndex((e) => e.id === second)} back={calendar || `#/${date}`} />
   calendar = ''
   return <DayScreen date={date} today={today} />

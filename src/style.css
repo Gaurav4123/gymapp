@@ -226,6 +226,8 @@ h1, h2 { line-height: 1.05; text-wrap: balance; }
 /* On an exercise the coloured button is "Save set", so "Next" stays quiet. */
 .exercise .dock .go { background: var(--sheet); color: var(--ink); border: 1px solid var(--line); font-size: 1.0625rem; min-block-size: 3.25rem; }
 .exercise .dock .back { min-block-size: 3.25rem; }
+.exercise.preview .dock .go { background: var(--plate); color: var(--on); border: 0; }
+.rows > li > a svg { inline-size: 1.125rem; block-size: 1.125rem; color: var(--soft); }
 .exercise .target { padding-block: .75rem; }
 .exercise .target + section { padding-block-start: 1rem; }
 /* The rest timer stays in sight above the bottom buttons. */
@@ -279,10 +281,10 @@ h1, h2 { line-height: 1.05; text-wrap: balance; }
 .rows { list-style: none; padding: 0; margin-inline: -1rem; background: var(--sheet); border-block: 1px solid var(--line); }
 .rows:empty { display: none; }
 .rows > li + li { border-block-start: 1px solid var(--line); }
-.rows summary, .rows > li > button { display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: center; gap: .75rem; inline-size: 100%; padding: .5rem 1rem; text-align: start; list-style: none; cursor: pointer; }
+.rows summary, .rows > li > a { display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: center; gap: .75rem; inline-size: 100%; padding: .5rem 1rem; text-align: start; list-style: none; cursor: pointer; }
 .rows summary::-webkit-details-marker { display: none; }
 .rows img { inline-size: 3.5rem; block-size: 3.5rem; border-radius: .5rem; background: var(--stage); }
-.rows button:active { background: var(--floor); }
+.rows button:active, .rows > li > a:active { background: var(--floor); }
 .adjust { padding: .25rem 1rem 1rem; display: grid; gap: .5rem; }
 .counter { display: grid; grid-template-columns: 1fr 2.875rem 4.5rem 2.875rem; align-items: center; text-align: center; }
 .counter span { text-align: start; color: var(--soft); }

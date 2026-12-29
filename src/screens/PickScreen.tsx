@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Back } from '../components/Back'
+import { Preview } from '../components/Preview'
 import { equipment, exercise, library, muscles } from '../data'
-import { addExercise, suitsDay, swapExercise, type Workout } from '../plan/plan'
+import { addExercise, suitsDay, swapExercise, type Workout, workoutOn } from '../plan/plan'
 import { planStore, usePlan } from '../plan/store'
 
-/** Choose from all exercises, to add one or to put one in place of `swap`. */
-export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: string; after: 'plan' | 'exercise' }) {
+/** Choose from all exercises, to add one or to put one in place of `swap`. You see `preview` in 3D before it is used. */
+export function PickScreen({ workout, swap, preview, after }: { workout: Workout; swap?: string; preview?: string; after: 'plan' | 'exercise' }) {
   const plan = usePlan()
   const old = swap ? exercise(swap) : undefined
   const [words, setWords] = useState('')
@@ -30,9 +31,38 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
     setMuscle(next)
     setCount(40)
   }
-  const pick = (id: string) => {
-    planStore.set(swap ? swapExercise(plan, day, turn, swap, id) : addExercise(plan, day, turn, id))
-    location.replace(after === 'exercise' ? `#/${date}/${id}` : `#/${date}/edit`)
+  const list = `#/${date}/${swap ? `${after === 'exercise' ? 'swap' : 'edit'}/${swap}` : 'add'}`
+  const looked = preview && !used.has(preview) ? exercise(preview) : undefined
+  const place = useRef(0)
+  /** The list is the page before the preview, so going back returns to it. Not when the preview was opened from a link. */
+  const fromList = useRef(false)
+  const done = useRef(false)
+  useLayoutEffect(() => {
+    done.current = false
+    scrollTo(0, looked ? 0 : place.current)
+  }, [looked])
+
+  if (looked) {
+    const next = swap ? swapExercise(plan, day, turn, swap, looked.id) : addExercise(plan, day, turn, looked.id)
+    const use = () => {
+      if (done.current) return
+      done.current = true
+      const finish = () => {
+        location.replace(after === 'exercise' ? `#/${date}/${looked.id}` : `#/${date}/edit`)
+        planStore.set(next)
+      }
+      if (!fromList.current) return finish()
+      // Leave the preview first, so that the list does not stay behind in the history.
+      addEventListener('popstate', finish, { once: true })
+      history.back()
+    }
+    return (
+      <Preview key={looked.id} exercise={looked} plate={workout.plate}
+        target={workoutOn(next, date)!.exercises.find((t) => t.id === looked.id)!}
+        back={fromList.current ? <Back onClick={() => history.back()} /> : <Back to={list} />}>
+        <button className="go" onClick={use}>{old && <small>In place of {old.name}</small>}{old ? 'Use this exercise' : 'Add this exercise'}</button>
+      </Preview>
+    )
   }
 
   return (
@@ -74,13 +104,17 @@ export function PickScreen({ workout, swap, after }: { workout: Workout; swap?: 
       <ul className="rows">
         {found.slice(0, count).map((e) => (
           <li key={e.id}>
-            <button onClick={() => pick(e.id)}>
+            <a href={`${list}/${e.id}`} onClick={() => {
+              place.current = scrollY
+              fromList.current = true
+            }}>
               <img src={`./posters/${e.id}.webp`} alt="" width="56" height="56" loading="lazy" />
               <span className="text">
                 <b>{e.name}</b>
                 <span>{e.muscles.slice(0, 2).map((m) => m.name).join(', ')}</span>
               </span>
-            </button>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" /></svg>
+            </a>
           </li>
         ))}
       </ul>
