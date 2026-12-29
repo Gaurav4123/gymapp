@@ -16,13 +16,15 @@ let watching = false
 
 /** After an update the open page is still the old one, until it is loaded again. */
 function watchForUpdates(registration: ServiceWorkerRegistration) {
-  let had = Boolean(navigator.serviceWorker.controller)
+  let before = navigator.serviceWorker.controller
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (had) {
+    const now = navigator.serviceWorker.controller
+    // On a first visit this can arrive late, for the version that is already known. That is not an update.
+    if (before && now !== before) {
       updated = true
       for (const tell of listeners) tell()
     }
-    had = true
+    before = now
   })
   // An app on the Home Screen can stay open for days, so look again when it comes back.
   document.addEventListener('visibilitychange', () => {

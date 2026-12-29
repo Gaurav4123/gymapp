@@ -546,3 +546,12 @@ test('shows a swap before it is made, also from a link', async ({ page }) => {
   await expect(page.getByLabel('Exercise 3 of 8')).toBeVisible()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wide-Grip Lat Pulldown')
 })
+
+test('does not offer a new version when the first one has just been saved', async ({ page }) => {
+  await page.goto(site.url)
+  await expect(page.getByText('Saved. Works without internet.')).toBeVisible({ timeout: 25_000 })
+  // Browsers can send this late, when the app already knows the version that looks after it.
+  await page.evaluate(() => navigator.serviceWorker.dispatchEvent(new Event('controllerchange')))
+  await page.waitForTimeout(300)
+  await expect(page.locator('.toast')).toHaveCount(0)
+})
